@@ -1,0 +1,62 @@
+@use "Item.scss" as item;
+
+.solved-group {
+  height: 200px;
+  grid-column-end: span 4;
+  width: 100%;
+  color: #1a1a1a;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  .title {
+    font-weight: bold;
+  }
+
+  .images {
+    gap: 5px;
+  }
+
+  .images img {
+    height: 140px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  &.Helwig {
+    background-color: #b3de69;
+  }
+  &.Hanna {
+    background-color: #fccde5;
+  }
+  &.Hauke {
+    background-color: #fdb462;
+  }
+  &.Thomas {
+    background-color: #8dd3c7;
+  }
+  &.Noeska {
+    background-color: #bc80bd;
+  }
+  &.Amy {
+    background-color: #bebada;
+  }
+  &.Roxy {
+    background-color: #80b1d3;
+  }
+  &.Jan {
+    background-color: #ffed6f;
+  }
+}
+
+$ic: item.$item-correction;
+$solved-full-padding: item.$outer-padding * 2;
+
+@media only screen and (max-width: 640px) {
+  .solved-group {
+    height: calc(25vw - $ic);
+    width: calc(100vw - $solved-full-padding);
+  }
+}

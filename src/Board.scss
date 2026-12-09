@@ -1,0 +1,17 @@
+.board {
+  margin: auto;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-row-gap: 1px;
+  grid-column-gap: 1px;
+  max-width: 99%;
+}
+
+@media only screen and (max-width: 640px) {
+  .board {
+    margin: 0;
+    grid-row-gap: 6px;
+    grid-column-gap: 6px;
+    width: 100%;
+  }
+}

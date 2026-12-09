@@ -1,0 +1,19 @@
+import classNames from "classnames";
+import "./SolvedGroup.scss";
+import type { ImageGroup } from "./Game.tsx";
+
+export type SolvedGroupProps = {
+  solvedGroup: ImageGroup;
+};
+
+const BASE_PATH = "/connections-game/";
+
+const SolvedGroup = ({ solvedGroup }: SolvedGroupProps) => (
+  <div className={classNames("solved-group", solvedGroup.className)}>
+    <div className={"title"}>{solvedGroup.description}</div>
+    <div className={"images"}>{solvedGroup.images.map((image, index) =>
+        <img key={index} src={`${BASE_PATH}images/${image}`} alt={image}/>)}</div>
+  </div>
+);
+
+export default SolvedGroup;
