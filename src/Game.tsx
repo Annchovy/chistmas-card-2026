@@ -95,7 +95,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
   return (
     <>
       {solvedGroups.length < numberGroups && (
-        <div className={"card instruction"}>Create four groups of four</div>
+        <div className={"card instruction"}>Create eight groups of four :)</div>
       )}
       <div>
         <Board

@@ -8,6 +8,18 @@ export interface GameData {
 
 export const gameData: GameData = {
   images: [
+      // Amy
+      "Amy/camping.png",
+      "Amy/fika.png",
+      "Amy/knitting.png",
+      "Amy/nap.png",
+
+      // Hanna
+      "Hanna/board_games.png",
+      "Hanna/mixer.png",
+      "Hanna/salsa.png",
+      "Hanna/tea.png",
+
       // Hauke
       "Hauke/giraffe.png",
       "Hauke/kangaroo.png",
@@ -20,11 +32,11 @@ export const gameData: GameData = {
       "Helwig/monstera.png",
       "Helwig/hike.png",
 
-      // Noeska
-      "Noeska/shawl.png",
-      "Noeska/sourdough.png",
-      "Noeska/starter.png",
-      "Noeska/sweater.png",
+      // Jan
+      "Jan/dna.png",
+      "Jan/hi_c_matrix.png",
+      "Jan/hierarchy.png",
+      "Jan/interactions.png",
 
       // Roxy
       "Roxy/CHI25_Yokohama.png",
@@ -32,29 +44,18 @@ export const gameData: GameData = {
       "Roxy/VIS25_Vienna.png",
       "Roxy/VIS26_Boston.png",
 
+      // Noeska
+      "Noeska/shawl.png",
+      "Noeska/sourdough.png",
+      "Noeska/starter.png",
+      "Noeska/sweater.png",
+
       // Thomas
       "Thomas/cell.png",
       "Thomas/move.png",
       "Thomas/coffee.png",
       "Thomas/tSNE_large.gif",
 
-      // Jan
-      "Jan/dna.png",
-      "Jan/hi_c_matrix.png",
-      "Jan/hierarchy.png",
-      "Jan/interactions.png",
-
-      // Amy
-      "Amy/camping.png",
-      "Amy/fika.png",
-      "Amy/knitting.png",
-      "Amy/nap.png",
-
-      // Hanna
-      "Hanna/board_games.png",
-      "Hanna/mixer.png",
-      "Hanna/salsa.png",
-      "Hanna/tea.png",
   ],
   groups: [
     {
