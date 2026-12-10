@@ -11,7 +11,7 @@ export type ImageGroup = {
 };
 
 const initialSelected: string[] = [];
-const numberGroups = 3;
+const numberGroups = 8;
 
 const Game = ({ gameData }: { gameData: GameData }) => {
   const [remainingImages, setRemainingImages] = useState(shuffle(gameData.images));
