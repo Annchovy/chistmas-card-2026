@@ -9,7 +9,7 @@ export interface GameData {
 export const gameData: GameData = {
   images: [
       // Hauke
-      "Hauke/giraffe.png",
+      /*"Hauke/giraffe.png",
       "Hauke/kangaroo.png",
       "Hauke/owl.png",
       "Hauke/penguin.png",
@@ -36,7 +36,7 @@ export const gameData: GameData = {
       "Thomas/cell.png",
       "Thomas/move.png",
       "Thomas/coffee.png",
-      "Thomas/tSNE_large.gif",
+      "Thomas/tSNE_large.gif",*/
 
       // Jan
       "Jan/dna.png",

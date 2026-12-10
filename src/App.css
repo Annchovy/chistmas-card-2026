@@ -11,7 +11,11 @@
 }
 
 .card {
-  padding: 2em;
+  padding: 1em;
+}
+
+.instruction {
+    font-size: 25px;
 }
 
 .foot-disclaimer {

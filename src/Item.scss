@@ -11,20 +11,20 @@
     overflow: hidden;
     display: block;
     border: none;
-    background-color: #EDE3D0;
+    background-color: #070738;
   }
 
   img {
     display: block;
-    width: 92%;
-    height: 92%;
+    width: 94%;
+    height: 94%;
     object-fit: cover;
     margin: auto;
   }
 
   &.selected {
     button {
-      background-color: #0a0a0a;
+      background-color: #A1A1FF;
     }
   }
 

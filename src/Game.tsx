@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Board from "./Board.tsx";
+import Modal from "./Modal.tsx";
 import shuffle from "lodash.shuffle";
 import type { GameData } from "./gameData.ts";
-
 
 export type ImageGroup = {
   description: string;
@@ -11,10 +11,12 @@ export type ImageGroup = {
 };
 
 const initialSelected: string[] = [];
+const numberGroups = 3;
 
 const Game = ({ gameData }: { gameData: GameData }) => {
   const [remainingImages, setRemainingImages] = useState(shuffle(gameData.images));
   const [shakenImages, setShakenImages] = useState<string[]>([]);
+  const [isModalOpen, setModalOpen] = useState<boolean>(false);
 
   // used to prevent double submission
   const [submitLocked, setSubmitLocked] = useState(false);
@@ -57,26 +59,29 @@ const Game = ({ gameData }: { gameData: GameData }) => {
       images.every((image) => selected.includes(image)),
     );
     if (matchedGroup) {
-      setSelected([]);
-      setSolvedGroups([...solvedGroups, matchedGroup.description]);
+        setSelected([]);
+        setSolvedGroups([...solvedGroups, matchedGroup.description]);
+        if (solvedGroups.length + 1 === numberGroups) {
+            setModalOpen(true);
+        }
 
-      // Re-order the remaining images on the top row into the spots made vacant by the selected images.
-      //   This results in a slick-minimal animation of only the top images moving down.
-      // First get the remaining top row images
-      const topRowImages = remainingImages
-        .slice(0, 4) // take the first four
-        .filter((image) => !matchedGroup.images.includes(image));
-      // Now take the bottom images and use map to...
-      const bottomImages = remainingImages
-        .slice(4) // skip the first four
-        .map((image) => {
-          if (matchedGroup.images.includes(image)) {
-            return topRowImages.shift()!; // replace with image from the top
-          } else {
-            return image; // do nothing to other images
-          }
+        // Re-order the remaining images on the top row into the spots made vacant by the selected images.
+        //   This results in a slick-minimal animation of only the top images moving down.
+        // First get the remaining top row images
+        const topRowImages = remainingImages
+            .slice(0, 4) // take the first four
+            .filter((image) => !matchedGroup.images.includes(image));
+        // Now take the bottom images and use map to...
+        const bottomImages = remainingImages
+            .slice(4) // skip the first four
+            .map((image) => {
+              if (matchedGroup.images.includes(image)) {
+                return topRowImages.shift()!; // replace with image from the top
+              } else {
+                return image; // do nothing to other images
+              }
         });
-      setRemainingImages(bottomImages);
+        setRemainingImages(bottomImages);
     } else {
         setShakenImages([]);
         requestAnimationFrame(() => {
@@ -89,8 +94,8 @@ const Game = ({ gameData }: { gameData: GameData }) => {
 
   return (
     <>
-      {solvedGroups.length < 8 && (
-        <div className={"card"}>Create four groups of four</div>
+      {solvedGroups.length < numberGroups && (
+        <div className={"card instruction"}>Create four groups of four</div>
       )}
       <div>
         <Board
@@ -101,7 +106,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
           shakenImages={shakenImages}
         />
 
-        {solvedGroups.length < 8 ? (
+        {solvedGroups.length < numberGroups ? (
           <>
             <div className={"card"}></div>
             <div>
@@ -118,13 +123,11 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             </div>
           </>
         ) : (
-          <>
-            <br />
-            <br />
-            Congratulations, you win!
-            <br />
-            <br />
-          </>
+            <Modal
+                isOpen={isModalOpen}
+                onClose={() => setModalOpen(false)}
+                hasCloseBtn={true}>
+            </Modal>
         )}
       </div>
     </>
