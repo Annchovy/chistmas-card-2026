@@ -27,6 +27,17 @@
       background-color: #0a0a0a;
     }
   }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  &.shaken {
+    //should fix
+    animation: shake 0.3s ease-in-out;
+  }
 }
 
 $outer-padding: 8px;

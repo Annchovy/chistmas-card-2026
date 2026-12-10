@@ -12,13 +12,15 @@ type BoardProps = {
   selected: string[];
   toggleSelected: (value: string) => void;
   solvedGroupData: ImageGroup[];
+  shakenImages: string[];
 };
 
 const Board = ({
-  images,
-  selected,
-  solvedGroupData,
-  toggleSelected,
+    images,
+    selected,
+    solvedGroupData,
+    toggleSelected,
+    shakenImages,
 }: BoardProps) => {
   const [parent] = useAutoAnimate({ duration: 400 });
 
@@ -34,6 +36,7 @@ const Board = ({
             toggleSelected(image);
           }}
           selected={selected.includes(image)}
+          shaken={shakenImages.includes(image)}
         >
           <img src={`${BASE_PATH}images/${image}`} alt={image} className="w-full h-full object-cover"
                onLoad={() => console.log("Image loaded:", image)}

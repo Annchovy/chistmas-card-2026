@@ -3,6 +3,7 @@ import Board from "./Board.tsx";
 import shuffle from "lodash.shuffle";
 import type { GameData } from "./gameData.ts";
 
+
 export type ImageGroup = {
   description: string;
   className?: string;
@@ -13,6 +14,7 @@ const initialSelected: string[] = [];
 
 const Game = ({ gameData }: { gameData: GameData }) => {
   const [remainingImages, setRemainingImages] = useState(shuffle(gameData.images));
+  const [shakenImages, setShakenImages] = useState<string[]>([]);
 
   // used to prevent double submission
   const [submitLocked, setSubmitLocked] = useState(false);
@@ -44,11 +46,13 @@ const Game = ({ gameData }: { gameData: GameData }) => {
   };
   const onDeselectAll = () => {
     setSelected([]);
+    setShakenImages([]);
     setSubmitLocked(false);
   };
   const onSubmit = () => {
     // do the selected images match a image group?
     // todo: minor improvement ~ skip already correct groups
+    setShakenImages([]);
     const matchedGroup = gameData.groups.find(({ images }) =>
       images.every((image) => selected.includes(image)),
     );
@@ -72,10 +76,13 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             return image; // do nothing to other images
           }
         });
-
       setRemainingImages(bottomImages);
     } else {
-      setSubmitLocked(true);
+        setShakenImages([]);
+        requestAnimationFrame(() => {
+            setShakenImages(selected);
+        });
+        setSubmitLocked(true);
     }
   };
 
@@ -91,6 +98,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
           selected={selected}
           solvedGroupData={solvedGroupData}
           toggleSelected={toggleSelected}
+          shakenImages={shakenImages}
         />
 
         {solvedGroups.length < 8 ? (

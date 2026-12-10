@@ -6,10 +6,11 @@ type ItemProps = {
   children: ReactNode;
   selected: boolean;
   itemOnClick: () => void;
+  shaken: boolean;
 };
 
-const Item = ({ children, selected, itemOnClick }: ItemProps) => (
-  <div className={classNames("item", { selected })}>
+const Item = ({ children, selected, itemOnClick, shaken }: ItemProps) => (
+  <div className={classNames("item", { selected, shaken })}>
     <button onClick={itemOnClick}>{children}</button>
   </div>
 );
