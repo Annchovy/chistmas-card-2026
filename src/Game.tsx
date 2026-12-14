@@ -5,9 +5,11 @@ import shuffle from "lodash.shuffle";
 import type { GameData } from "./gameData.ts";
 
 export type ImageGroup = {
-  description: string;
-  className?: string;
-  images: string[];
+    author: string;
+    description: string;
+    final_photo: string;
+    className?: string;
+    images: string[];
 };
 
 const initialSelected: string[] = [];
@@ -94,9 +96,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
 
   return (
     <>
-      {solvedGroups.length < numberGroups && (
-        <div className={"card instruction"}>Create eight groups of four :)</div>
-      )}
+        <div className={"space-block"}></div>
       <div>
         <Board
           images={remainingImages}
@@ -108,7 +108,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
 
         {solvedGroups.length < numberGroups ? (
           <>
-            <div className={"card"}></div>
+              <div className={"space-block"}></div>
             <div>
               <button onClick={onShuffle}>Shuffle</button>{" "}
               <button disabled={selected.length === 0} onClick={onDeselectAll}>

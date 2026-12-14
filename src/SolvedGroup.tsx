@@ -10,9 +10,15 @@ const BASE_PATH = "/connections-game/";
 
 const SolvedGroup = ({ solvedGroup }: SolvedGroupProps) => (
   <div className={classNames("solved-group", solvedGroup.className)}>
-    <div className={"title"}>{solvedGroup.description}</div>
-    <div className={"images"}>{solvedGroup.images.map((image, index) =>
-        <img key={index} src={`${BASE_PATH}images/${image}`} alt={image}/>)}</div>
+    <div className={"title"}>{solvedGroup.author}</div>
+    <div className={"portrait"}>
+        <img src={`${BASE_PATH}images/${solvedGroup.final_photo}`} alt={solvedGroup.final_photo}/>
+    </div>
+    <div className={"images"}>
+        {solvedGroup.images.map((image, index) =>
+        <img key={index} src={`${BASE_PATH}images/${image}`} alt={image}/>)}
+    </div>
+      <div className={"description"}>{solvedGroup.description}</div>
   </div>
 );
 

@@ -12,7 +12,6 @@ function App() {
         <Game gameData={gameData} />
       </div>
       <br />
-      <br />
       <p className="foot-disclaimer">
         Original game here:{" "}
         <a href="https://www.nytimes.com/games/connections">
