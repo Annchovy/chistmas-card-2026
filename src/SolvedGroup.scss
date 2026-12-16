@@ -19,17 +19,13 @@
 
   .description {
     font-size: 15px;
-    padding: 3px;
-  }
-
-  .images {
-    gap: 0.5px;
+    padding: 2px;
   }
 
   .images img {
-    height: 90px;
+    height: 75px;
     width: auto;
-    flex-shrink: 0;
+    display: flex;
   }
 
   .portrait img {

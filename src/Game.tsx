@@ -13,12 +13,13 @@ export type ImageGroup = {
 };
 
 const initialSelected: string[] = [];
-const numberGroups = 8;
+const numberGroups = 9;
 
 const Game = ({ gameData }: { gameData: GameData }) => {
   const [remainingImages, setRemainingImages] = useState(shuffle(gameData.images));
   const [shakenImages, setShakenImages] = useState<string[]>([]);
   const [isModalOpen, setModalOpen] = useState<boolean>(false);
+  const [isOneAway, setOneAway] = useState<boolean>(false);
 
   // used to prevent double submission
   const [submitLocked, setSubmitLocked] = useState(false);
@@ -60,6 +61,10 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const matchedGroup = gameData.groups.find(({ images }) =>
       images.every((image) => selected.includes(image)),
     );
+    const oneAway = gameData.groups.find(({ images }) =>
+        (images.filter(item => !selected.includes(item)).length === 1)
+    );
+
     if (matchedGroup) {
         setSelected([]);
         setSolvedGroups([...solvedGroups, matchedGroup.description]);
@@ -90,6 +95,10 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             setShakenImages(selected);
         });
         setSubmitLocked(true);
+        if (oneAway) {
+            setOneAway(true);
+
+        }
     }
   };
 

@@ -13,9 +13,9 @@ function App() {
       </div>
       <br />
       <p className="foot-disclaimer">
-        Original game here:{" "}
-        <a href="https://www.nytimes.com/games/connections">
-          NY Times Connections
+        Our homepage:{" "}
+        <a href="https://vis.uib.no/">
+            https://vis.uib.no/
         </a>
       </p>
     </div>

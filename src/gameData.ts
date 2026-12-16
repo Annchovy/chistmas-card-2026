@@ -33,14 +33,14 @@ export const gameData: GameData = {
       "Helwig/hike.png",
 
       // Jan
-      "Jan/dna.png",
-      "Jan/hi_c_matrix.png",
-      "Jan/hierarchy.png",
-      "Jan/interactions.png",
+      "Jan/mushrooms01.png",
+      "Jan/mushrooms02.png",
+      "Jan/mushrooms03.png",
+      "Jan/mushrooms04.png",
 
       // Roxy
-      "Roxy/CHI25_Yokohama.png",
       "Roxy/EuroVis24_Odense.png",
+      "Roxy/CHI25_Yokohama.png",
       "Roxy/VIS25_Vienna.png",
       "Roxy/VIS26_Boston.png",
 
@@ -55,6 +55,12 @@ export const gameData: GameData = {
       "Thomas/move.png",
       "Thomas/coffee.png",
       "Thomas/tSNE_large.gif",
+
+      //Laura
+      "Laura/Bakstehuset.png",
+      "Laura/Basel.png",
+      "Laura/Bkb.png",
+      "Laura/Echemo.png"
 
   ],
   groups: [
@@ -107,13 +113,13 @@ export const gameData: GameData = {
         description: "Past conference destinations: EuroVis24, CHI25, VIS25, VIS26",
         final_photo: "Roxy/Roxy.png",
         className: "Roxy",
-        images: ["Roxy/CHI25_Yokohama.png",
-          "Roxy/EuroVis24_Odense.png",
+        images: ["Roxy/EuroVis24_Odense.png",
+            "Roxy/CHI25_Yokohama.png",
           "Roxy/VIS25_Vienna.png",
           "Roxy/VIS26_Boston.png",],
     },
     {   author: "Amy",
-        description: "Amy takes a break: fika (coffee break), camping, knitting, napping",
+        description: "Amy takes a break: camping, fika (coffee break), knitting, napping",
         final_photo: "Amy/Amy.png",
         className: "Amy",
         images: ["Amy/camping.png",
@@ -122,13 +128,22 @@ export const gameData: GameData = {
           "Amy/nap.png",],
     },
     {   author: "Jan",
-        description: "Making Sense of the Strands",
+        description: "Have a spore-tacular Christmas! Conocybe sp.; Suillus grevillei; Amanita rubescens; Laetiporus sulphureus",
         final_photo: "Jan/Jan.png",
         className: "Jan",
-        images: ["Jan/dna.png",
-          "Jan/hi_c_matrix.png",
-          "Jan/hierarchy.png",
-          "Jan/interactions.png",],
+        images: ["Jan/mushrooms01.png",
+          "Jan/mushrooms02.png",
+          "Jan/mushrooms03.png",
+          "Jan/mushrooms04.png",],
+    },
+    {   author: "Laura",
+        description: "Delicious coffees and coffeehouses",
+        final_photo: "Laura/Laura.png",
+        className: "Laura",
+        images: ["Laura/Bakstehuset.png",
+          "Laura/Basel.png",
+          "Laura/Bkb.png",
+          "Laura/Echemo.png",],
     },
   ],
 };
