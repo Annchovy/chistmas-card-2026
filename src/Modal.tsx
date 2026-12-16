@@ -3,11 +3,12 @@ import "./Modal.scss";
 
 const BASE_PATH = "/connections-game/";
 
+
 interface ModalProps {
     isOpen: boolean;
     hasCloseBtn?: boolean;
-    onClose?: () => void
-};
+    onClose?: () => void;
+}
 
 
 const Modal = ({ isOpen, hasCloseBtn, onClose}: ModalProps) => {
@@ -30,14 +31,14 @@ const Modal = ({ isOpen, hasCloseBtn, onClose}: ModalProps) => {
     };
 
     const handleCloseModal = () => {
-        if(onClose) { onClose(); }
+        if (onClose) { onClose(); }
     };
 
     return (
         <dialog className={'modal'} ref={modalRef} onKeyDown={handleKeyDown}>
-            <img src={`${BASE_PATH}images/VisGroup.jpg`} alt={'group photo'}/>
+            <img src={`${BASE_PATH}images/VisGroup.png`} alt={'group photo'}/>
             {hasCloseBtn && (
-                <button className="modal-close-btn" onClick={handleCloseModal}> Come back to the solutions </button>
+                <button className="modal-close-btn" onClick={handleCloseModal}> Return to the solutions </button>
             )}
         </dialog>
     );

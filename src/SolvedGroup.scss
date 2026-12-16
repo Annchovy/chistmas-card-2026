@@ -2,37 +2,60 @@
 
 .solved-group {
   grid-row-end: span 4;
-  height: 100%;
+  width: 17.5vh;
   //height: 120%;
   //transform: translateY(-9%);
   color: #FFFFFF;
   border-radius: 8px;
-  display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 18px;
+  font-size: 1.15rem;
+
   .title {
     font-weight: bold;
     padding-top: 5px;
     padding-bottom: 5px;
   }
 
-  .description {
-    font-size: 15px;
-    padding: 2px;
+  .images img {
+    height: 7.25vh;
+    width: auto;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
   }
 
-  .images img {
-    height: 75px;
-    width: auto;
+  .description {
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .portrait {
+    flex: 0 1 auto;
     display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .portrait img {
-    width: 70%;
+    display: block;
+    width: auto;
     height: auto;
+    max-width: 70%;
+    max-height: 20vh;
+    object-fit: contain;
     border-radius: 15px;
+    padding-bottom: 5px;
   }
+
+  .images {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+  }
+
 
   &.Helwig {
     background-color: #b3de6970;
@@ -57,6 +80,9 @@
   }
   &.Jan {
     background-color: #ffed6f70;
+  }
+  &.Laura {
+    background-color: #ccebc570;
   }
 }
 

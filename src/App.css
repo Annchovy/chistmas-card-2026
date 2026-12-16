@@ -18,6 +18,15 @@
     padding: 3vh;
 }
 
+.button-reveal {
+    margin-left: 40px;
+
+}
+
+.button-final-photo {
+    margin-top: 40px;
+}
+
 .foot-disclaimer {
   color: #888;
 }
