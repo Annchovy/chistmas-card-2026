@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import "./Modal.scss";
 
-const BASE_PATH = "/connections-game/";
+const BASE_PATH = "/christmas-card-2026/";
 
 
 interface ModalProps {

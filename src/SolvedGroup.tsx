@@ -6,7 +6,7 @@ export type SolvedGroupProps = {
   solvedGroup: ImageGroup;
 };
 
-const BASE_PATH = "/connections-game/";
+const BASE_PATH = "/christmas-card-2026/";
 
 const SolvedGroup = ({ solvedGroup }: SolvedGroupProps) => (
   <div className={classNames("solved-group", solvedGroup.className)}>

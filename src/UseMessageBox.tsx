@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { gameData } from "./gameData.ts";
 
-const BASE_PATH_AUDIO = "/connections-game/audio";
+const BASE_PATH_AUDIO = "/christmas-card-2026/audio";
 
 export default function useMessageBox(): {
     isVisible: boolean;

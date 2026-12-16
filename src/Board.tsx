@@ -5,7 +5,7 @@ import Item from "./Item.tsx";
 import SolvedGroup from "./SolvedGroup.tsx";
 import type { ImageGroup } from "./Game.tsx";
 
-const BASE_PATH = "/connections-game/";
+const BASE_PATH = "/christmas-card-2026/";
 
 type BoardProps = {
   images: string[];
