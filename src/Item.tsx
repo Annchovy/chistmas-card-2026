@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import "./Item.scss";
 import type { ReactNode } from "react";
+import { soundOnClick, soundOnHover } from "./sounds.ts";
 
 type ItemProps = {
   children: ReactNode;
@@ -11,7 +12,15 @@ type ItemProps = {
 
 const Item = ({ children, selected, itemOnClick, shaken }: ItemProps) => (
   <div className={classNames("item", { selected, shaken })}>
-    <button onClick={itemOnClick}>{children}</button>
+    <button
+      onMouseEnter={soundOnHover}
+      onClick={() => {
+        soundOnClick();
+        itemOnClick();
+      }}
+    >
+      {children}
+    </button>
   </div>
 );
 
