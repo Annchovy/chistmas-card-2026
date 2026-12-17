@@ -1,61 +1,66 @@
-@use "Item.scss" as item;
+// A solved category card.
+//
+// Landscape board: a column, 1 tile wide and 4 tiles tall
+//   title / portrait / 2x2 thumbnails / description, stacked
+// Portrait board: a row, 4 tiles wide and 1 tile tall
+//   portrait | title + description | 2x2 thumbnails
+//
+// The card is a size container, so its contents scale with it via cqw/cqh units.
+// Note: --tile-w (from .board) may only be used on .solved-group itself, not on its
+// children, because its cq units must resolve against .board-area.
 
 .solved-group {
-  grid-row-end: span 4;
-  width: 17.5vh;
-  //height: 120%;
-  //transform: translateY(-9%);
-  color: var(--color-text);
-  border-radius: 8px;
+  container-type: size;
+  grid-row: span 4;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--tile-w) * 0.06);
+
+  display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 1.15rem;
+  justify-content: flex-start; // same vertical rhythm in every column, so cards line up
+  gap: calc(var(--tile-w) * 0.08);
+
+  color: var(--color-text);
+  border-radius: 8px;
+  line-height: 1.2;
 
   .title {
     font-weight: bold;
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-
-  .images img {
-    height: 7.25vh;
-    width: auto;
-    object-fit: contain;
-    margin: 0;
-    padding: 0;
-  }
-
-  .description {
-    flex-shrink: 0;
-    text-align: center;
-    font-size: 0.9rem;
-  }
-
-  .portrait {
-    flex: 0 1 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-size: clamp(0.7rem, 12cqw, 1.4rem);
   }
 
   .portrait img {
     display: block;
-    width: auto;
-    height: auto;
-    max-width: 70%;
-    max-height: 20vh;
-    object-fit: contain;
-    border-radius: 15px;
-    padding-bottom: 5px;
+    width: 70cqw;
+    max-height: 30cqh;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 15%;
   }
 
   .images {
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3cqw;
+    width: 100%;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+    }
   }
 
+  .description {
+    font-size: clamp(0.55rem, 9cqw, 1rem);
+    overflow: hidden;
+  }
 
   &.Helwig {
     background-color: #b3de6970;
@@ -86,12 +91,52 @@
   }
 }
 
-$ic: item.$item-correction;
-$solved-full-padding: item.$outer-padding * 2;
-
-@media only screen and (max-width: 640px) {
+// Portrait board: the card becomes a horizontal row
+@container board-area (aspect-ratio < 5 / 4) {
   .solved-group {
-    height: calc(25vw - $ic);
-    width: calc(100vw - $solved-full-padding);
+    grid-row: auto;
+    grid-column: span 4;
+    padding: calc(var(--tile-h) * 0.05) calc(var(--tile-h) * 0.08);
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "portrait title       images"
+      "portrait description images";
+    column-gap: 3cqw;
+    row-gap: 2cqh;
+    align-items: center;
+    text-align: left;
+
+    .title {
+      grid-area: title;
+      align-self: end;
+      font-size: clamp(0.7rem, 22cqh, 1.4rem);
+    }
+
+    .portrait {
+      grid-area: portrait;
+    }
+
+    .portrait img {
+      width: auto;
+      height: 90cqh;
+      max-height: none;
+    }
+
+    .images {
+      grid-area: images;
+      grid-template-columns: repeat(2, 54cqh); // 2x2 thumbnails fill the row height
+      gap: 2cqh;
+      width: auto;
+    }
+
+    .description {
+      grid-area: description;
+      align-self: start;
+      font-size: clamp(0.55rem, 13cqh, 1rem);
+      max-height: 100%;
+    }
   }
 }

@@ -28,6 +28,13 @@
   --color-link: var(--xmas-green-200);
   --color-link-hover: var(--xmas-red-200);
 
+  /* ---- Layout tokens ---- */
+  --page-padding: clamp(6px, 1.5vmin, 16px);
+  --layout-gap: clamp(6px, 1.5vmin, 16px);   /* between heading, board, controls, footer */
+  --tile-gap: clamp(2px, 0.6vmin, 6px);      /* between tiles */
+  --tile-max-w: 16rem;                       /* tiles stop growing on very large screens */
+  --controls-height: 2.75rem;                /* height reserved for the button row */
+
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -53,25 +60,18 @@ a:hover {
 
 body {
   margin: 0;
-  /*display: flex;*/
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
 }
 
 h1 {
-  font-size: 3.2em;
+  /* scales with the smaller screen dimension so it never eats the board's space */
+  font-size: clamp(1.4rem, 5.5vmin, 3.2rem);
   line-height: 1.1;
 }
 
 .cursive-heading {
     font-family: cursive;
-}
-
-@media only screen and (max-width: 640px) {
-  h1 {
-    font-size: 2em;
-  }
 }
 
 /* Shared by every <button>, including image tiles */

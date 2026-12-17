@@ -1,32 +1,67 @@
+/*
+ * Page layout: a full-viewport column
+ *
+ *   h1          natural height
+ *   .game-area  takes all remaining height -> .board-area (size container, see Board.scss)
+ *   footer      natural height
+ *
+ * The board sizes its tiles from the space .board-area gets, so the page always fits the screen.
+ */
+
 #root {
-  margin: auto;
-  padding: 0.5rem;
   text-align: center;
 }
 
-@media only screen and (max-width: 640px) {
-  #root {
-    padding: 8px;
-  }
+.app {
+  position: relative; /* snowfall canvas covers exactly the app */
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-gap);
+  padding: var(--page-padding);
 }
 
-.card {
-    padding: 1em;
+.app > h1 {
+  flex: none;
+  margin: 0;
 }
 
-.space-block {
-    padding: 3vh;
+.game-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Board + controls, centred as one block (layout details in Board.scss) */
+.controls {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--controls-height);
 }
 
 .button-reveal {
-    margin-left: 40px;
-
-}
-
-.button-final-photo {
-    margin-top: 40px;
+  margin-left: 1.5rem;
 }
 
 .foot-disclaimer {
+  flex: none;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
+}
+
+@media only screen and (max-width: 420px) {
+  .controls button {
+    font-size: 0.85rem;
+    padding: 0.55em 0.8em;
+  }
+  .button-reveal {
+    margin-left: 0.5rem;
+  }
 }

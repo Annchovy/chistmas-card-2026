@@ -74,6 +74,15 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const onReturnToFinalPhoto = () => {
         setModalOpen(true);
     }
+    // back to a fresh, reshuffled board (the intro is not shown again)
+    const onRestart = () => {
+        setRemainingImages(shuffle(gameData.images));
+        setSolvedGroups([]);
+        setSelected([]);
+        setShakenImages([]);
+        setSubmitLocked(false);
+        setModalOpen(false);
+    };
     const onSubmit = () => {
         // do the selected images match a image group?
         // todo: minor improvement ~ skip already correct groups
@@ -130,23 +139,22 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                 onClose={() => setIntroOpen(false)}
                 hasCloseBtn={true}/>
             <MessageBox isVisible={isVisible} isLeaving={isLeaving} isCorrect={isCorrect} messageId={messageId} text={text}/>
-            <div className={"space-block"}></div>
-            <div>
-                <Board
-                    images={remainingImages}
-                    selected={selected}
-                    solvedGroupData={solvedGroupData}
-                    toggleSelected={toggleSelected}
-                    shakenImages={shakenImages}
-                />
-                {(solvedGroups.length < numberGroups) ? (
-                    <>
-                        <div className={"space-block"}></div>
-                        <div>
-                            <button onClick={onShuffle}>Shuffle</button>{" "}
+            {/* size container: the board scales its tiles to fit this box (see Board.scss) */}
+            <div className="board-area">
+                <div className="board-stack">
+                    <Board
+                        images={remainingImages}
+                        selected={selected}
+                        solvedGroupData={solvedGroupData}
+                        toggleSelected={toggleSelected}
+                        shakenImages={shakenImages}
+                    />
+                    {(solvedGroups.length < numberGroups) ? (
+                        <div className="controls">
+                            <button onClick={onShuffle}>Shuffle</button>
                             <button disabled={selected.length === 0} onClick={onDeselectAll}>
                                 Deselect All
-                            </button>{" "}
+                            </button>
                             <button
                                 disabled={submitLocked || selected.length < 4}
                                 onClick={onSubmit}
@@ -157,19 +165,24 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                                 Solutions
                             </button>
                         </div>
-                    </>
-                ) : (
-                    <>
-                    <button onClick={onReturnToFinalPhoto} className="button-final-photo">
-                        Show Final Photo
-                    </button>
-                    <Modal
-                        isOpen={isModalOpen}
-                        onClose={() => setModalOpen(false)}
-                        hasCloseBtn={true}>
-                    </Modal>
-                    </>
-                )}
+                    ) : (
+                        <>
+                        <div className="controls">
+                            <button onClick={onReturnToFinalPhoto} className="button-final-photo">
+                                Show Final Photo
+                            </button>
+                            <button onClick={onRestart} className="button-restart">
+                                Restart
+                            </button>
+                        </div>
+                        <Modal
+                            isOpen={isModalOpen}
+                            onClose={() => setModalOpen(false)}
+                            hasCloseBtn={true}>
+                        </Modal>
+                        </>
+                    )}
+                </div>
             </div>
         </>
     );

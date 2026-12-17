@@ -1,15 +1,59 @@
+// Responsive board
+//
+// .board-area is a size container that gets all the height left over by the page.
+// Tiles keep a fixed 5:4 aspect ratio and are sized to the largest size that lets
+// the whole grid plus the control row fit inside .board-area.
+//
+// Landscape (wide box):  9 columns x 4 rows, filled column by column; a solved group is a column.
+// Portrait  (tall box):  4 columns x 9 rows, filled row by row;       a solved group is a row.
+// The switch happens at a box aspect ratio of 5:4, where both layouts give the same tile size.
+
+$tile-aspect: 1.25; // width / height of a tile (images are 500x400)
+
+.board-area {
+  container: board-area / size;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--layout-gap);
+}
+
 .board {
+  --cols: 9;
+  --rows: 4;
+
+  // Space the grid may use: the whole container minus the control row below it
+  --avail-w: 100cqw;
+  --avail-h: calc(100cqh - var(--controls-height) - var(--layout-gap));
+
+  // Largest tile width that fits both horizontally and vertically (capped on huge screens)
+  --tile-w: min(
+    (var(--avail-w) - (var(--cols) - 1) * var(--tile-gap)) / var(--cols),
+    (var(--avail-h) - (var(--rows) - 1) * var(--tile-gap)) / var(--rows) * #{$tile-aspect},
+    var(--tile-max-w)
+  );
+  --tile-h: calc(var(--tile-w) / #{$tile-aspect});
+
   display: grid;
-  grid-template-columns: auto auto auto auto auto auto auto auto auto;
-  gap: 0.5px;
-  width: 100%;
+  grid-template-columns: repeat(var(--cols), var(--tile-w));
+  grid-template-rows: repeat(var(--rows), var(--tile-h));
+  grid-auto-flow: column; // remaining tiles fill column by column, after the solved columns
+  gap: var(--tile-gap);
   margin: 0;
 }
 
-@media only screen and (max-width: 640px) {
+@container board-area (aspect-ratio < 5 / 4) {
   .board {
-    margin: 0;
-    gap: 0.5px;
-    width: 90%;
+    --cols: 4;
+    --rows: 9;
+    grid-auto-flow: row; // remaining tiles fill row by row, below the solved rows
   }
 }
