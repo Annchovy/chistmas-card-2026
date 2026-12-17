@@ -26,6 +26,8 @@
 .app > h1 {
   flex: none;
   margin: 0;
+  /* keep the centred heading clear of the theme toggle in the top-right corner */
+  padding-inline: calc(var(--theme-toggle-size) + var(--layout-gap));
 }
 
 .game-area {

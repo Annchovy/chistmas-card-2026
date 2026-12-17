@@ -1,0 +1,57 @@
+// Light/dark toggle: a round version of the shared button style (index.css), pinned to the
+// top-right corner of the page. The heading reserves room for it (App.css).
+.theme-toggle {
+  position: absolute;
+  top: var(--page-padding);
+  right: var(--page-padding);
+  z-index: 1; // above the snowfall canvas
+  width: var(--theme-toggle-size);
+  height: var(--theme-toggle-size);
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 58%;
+    height: 58%;
+    overflow: visible;
+  }
+
+  // sun <-> moon morph: the disc grows into the moon while the rays tuck away
+  .disc {
+    transition: r 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bite {
+    transition: cx 0.45s ease, cy 0.45s ease;
+  }
+  .rays {
+    transform-origin: 12px 12px;
+    transition: opacity 0.3s ease, scale 0.45s ease, rotate 0.45s ease;
+  }
+
+  svg.dark {
+    .disc {
+      r: 9px;
+    }
+    .bite {
+      cx: 17px;
+      cy: 7px;
+    }
+    .rays {
+      opacity: 0;
+      scale: 0.5;
+      rotate: -45deg;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    .disc,
+    .bite,
+    .rays {
+      transition: none;
+    }
+  }
+}

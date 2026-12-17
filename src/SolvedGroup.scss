@@ -24,25 +24,32 @@
   justify-content: flex-start; // same vertical rhythm in every column, so cards line up
   gap: calc(var(--tile-w) * 0.08);
 
+  --group-color: #888;
   color: var(--color-text);
   border-radius: var(--tile-radius); // same as the picture tiles
   line-height: 1.2;
 
   .title {
-    font-weight: bold;
-    font-size: clamp(0.7rem, 12cqw, 1.4rem);
+    flex: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(0.8rem, min(16cqw, 5cqh), 2.3rem); // the Christmas font runs small
+    line-height: 1.1;
   }
 
+  // Landscape cards are always ~3.2x taller than wide: the portrait and the text grow with
+  // the card, and the description is centred in what is left, so no empty strip at the bottom
   .portrait img {
     display: block;
-    width: 70cqw;
-    max-height: 30cqh;
+    width: min(88cqw, 34cqh);
+    max-height: none;
     aspect-ratio: 1;
     object-fit: cover;
     border-radius: 15%;
   }
 
   .images {
+    flex: none;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3cqw;
@@ -58,37 +65,29 @@
   }
 
   .description {
-    font-size: clamp(0.55rem, 9cqw, 1rem);
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.55rem, min(10cqw, 3cqh), 1.3rem);
     overflow: hidden;
   }
 
-  &.Helwig {
-    background-color: #b3de6970;
-  }
-  &.Hanna {
-    background-color: #fccde570;
-  }
-  &.Hauke {
-    background-color: #fdb46270;
-  }
-  &.Thomas {
-    background-color: #8dd3c770;
-  }
-  &.Noeska {
-    background-color: #bc80bd70;
-  }
-  &.Amy {
-    background-color: #bebada70;
-  }
-  &.Roxy {
-    background-color: #80b1d370;
-  }
-  &.Jan {
-    background-color: #ffed6f70;
-  }
-  &.Laura {
-    background-color: #ccebc570;
-  }
+  // Card colour: the person's tone mixed into the page background, so it is a deep
+  // tone on dark and a soft tint on light, with readable text in both themes.
+  background-color: color-mix(in srgb, var(--group-color) var(--group-mix), var(--color-bg));
+
+  // Nine distinct Christmas tones (same hue family as the original Set3 colours)
+  &.Amy    { --group-color: #c8303a; } // cranberry
+  &.Hanna  { --group-color: #e0708a; } // candy-cane pink
+  &.Hauke  { --group-color: #c06a2c; } // gingerbread
+  &.Helwig { --group-color: #7fae4a; } // mistletoe
+  &.Jan    { --group-color: #e0ad1e; } // gold star
+  &.Laura  { --group-color: #1f7a4a; } // evergreen
+  &.Noeska { --group-color: #8d3f86; } // mulled wine
+  &.Roxy   { --group-color: #3f88c5; } // frost blue
+  &.Thomas { --group-color: #1d9a92; } // spruce teal
 }
 
 // Portrait board: the card becomes a horizontal row
@@ -112,7 +111,7 @@
     .title {
       grid-area: title;
       align-self: end;
-      font-size: clamp(0.7rem, 22cqh, 1.4rem);
+      font-size: clamp(0.8rem, 22cqh, 1.7rem);
     }
 
     .portrait {
@@ -134,6 +133,7 @@
 
     .description {
       grid-area: description;
+      display: block;
       align-self: start;
       font-size: clamp(0.55rem, 13cqh, 1rem);
       max-height: 100%;

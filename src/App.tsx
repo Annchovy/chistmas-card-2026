@@ -2,12 +2,14 @@ import "./App.css";
 import Game from "./Game.tsx";
 import { gameData } from "./gameData.ts";
 import Snowfall from 'react-snowfall'
+import ThemeToggle from "./ThemeToggle.tsx";
 
 function App() {
   return (
     <div className="app">
       <Snowfall />
-      <h1 className="cursive-heading">Christmas Connections with VisGroup</h1>
+      <ThemeToggle />
+      <h1 className="cursive-heading">Christmas Connections with the Bergen VisGroup</h1>
       <main className="game-area">
         <Game gameData={gameData} />
       </main>

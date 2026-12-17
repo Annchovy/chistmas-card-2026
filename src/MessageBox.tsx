@@ -14,6 +14,9 @@ interface MessageBoxProps {
     text: string;
 }
 
+// Characters covered by the bundled Mountains of Christmas font (its "latin" unicode-range)
+const FESTIVE_FONT_CHARS = /^[\u0000-\u00FF\u2000-\u206F\u20AC\u2122]*$/;
+
 export default function MessageBox({isVisible, isLeaving, isCorrect, character, messageId, text}: MessageBoxProps) {
     if (!isVisible) {
         return <></>;
@@ -22,6 +25,9 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, character, 
     const match = text.match(/^(.*?)\s*(\[.*\])$/);
     const original = match ? match[1] : text;
     const translation = match ? match[2] : null;
+    // The heading font only has basic Latin (+ Latin-1, punctuation): each line uses it only when
+    // it can draw the whole line, so e.g. Cyrillic stays in the text font instead of mixing two fonts.
+    const festive = (part: string) => ({ festive: FESTIVE_FONT_CHARS.test(part) });
     return (
         <Fragment key={messageId}>
         {/* dims the page behind the message; a plain overlay is much cheaper to animate than a huge shadow */}
@@ -36,11 +42,11 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, character, 
                 <img className="message-character" src={character.src} alt="" aria-hidden="true"/>
             )}
             <p>
-                {original}
+                <span className={classNames("original", festive(original))}>{original}</span>
                 {translation && (
                     <>
                         <br />
-                        <span className="translation">{translation}</span>
+                        <span className={classNames("translation", festive(translation))}>{translation}</span>
                     </>
                 )}
             </p>

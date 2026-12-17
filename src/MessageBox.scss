@@ -30,6 +30,13 @@
     margin: 0;
   }
 
+  // Christmas heading font, per line, when it covers every character of that line (MessageBox.tsx)
+  .festive {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2em; // this font runs small, so a bit bigger
+  }
+
   // Character illustration peeking over the top-right corner (happy for solved, grumpy for
   // "one away"). Child of .message, so it pops in and whooshes away together with the box.
   .message-character {
@@ -48,6 +55,11 @@
     font-size: 0.7em;
     font-weight: 500;
     opacity: 0.85;
+
+    &.festive {
+      font-size: 0.84em; // 0.7em x 1.2
+      font-weight: 700;
+    }
   }
 
   &.correct {

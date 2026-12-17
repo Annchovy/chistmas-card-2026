@@ -26,7 +26,6 @@
   --color-accent: var(--xmas-red-800);       /* outlines, borders */
   --color-selected: var(--xmas-red-500);     /* selected tile frame */
   --color-selected-glow: rgba(224, 49, 60, 0.5); /* soft red glow inside selected tiles */
-  --color-focus: var(--xmas-red-200);        /* keyboard focus ring */
   --color-link: var(--xmas-green-200);
   --color-link-hover: var(--xmas-red-200);
 
@@ -39,12 +38,18 @@
   --selected-border-width: clamp(4px, 0.6vmin, 7px); /* selection border, drawn inside the picture */
   --tile-max-w: 16rem;                       /* tiles stop growing on very large screens */
   --controls-height: 2.75rem;                /* height reserved for the button row */
+  --theme-toggle-size: clamp(2rem, 5vmin, 2.6rem);
+  --group-mix: 42%;                          /* solved-card colour strength (see SolvedGroup.scss) */
 
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* fonts: loaded in main.tsx */
+  --font-text: "Inter Variable", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-heading: "Mountains of Christmas", "Inter Variable", cursive;
+
+  font-family: var(--font-text);
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
+  color-scheme: dark;
   color: var(--color-text);
   background-color: var(--color-bg);
 
@@ -71,12 +76,14 @@ body {
 
 h1 {
   /* scales with the smaller screen dimension so it never eats the board's space */
-  font-size: clamp(1.4rem, 5.5vmin, 3.2rem);
+  font-size: clamp(1.1rem, min(5.5vmin, 4.7vw), 3.2rem); /* 4.7vw: one line on phones */
   line-height: 1.1;
 }
 
 .cursive-heading {
-    font-family: cursive;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 /* Shared by every <button>, including image tiles */
@@ -173,15 +180,19 @@ button {
   }
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-text: var(--xmas-charcoal);
-    --color-bg: #ffffff;
-    --color-surface: rgba(255, 255, 255, 0.95);
-    --color-surface-text: #000000;
-    --color-overlay: rgba(255, 255, 255, 0.6);
-    --color-scrim: rgba(0, 0, 0, 0.2);
-    --color-link: var(--xmas-green-800);
-    --color-link-hover: var(--xmas-red-800);
-  }
+/*
+ * Light theme. The theme is set as <html data-theme="light|dark">: by the inline script
+ * in index.html (system setting, or the saved choice) and by the toggle (src/theme.ts).
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --group-mix: 30%;
+  --color-text: var(--xmas-charcoal);
+  --color-bg: #ffffff;
+  --color-surface: rgba(255, 255, 255, 0.95);
+  --color-surface-text: #000000;
+  --color-overlay: rgba(255, 255, 255, 0.6);
+  --color-scrim: rgba(0, 0, 0, 0.2);
+  --color-link: var(--xmas-green-800);
+  --color-link-hover: var(--xmas-red-800);
 }

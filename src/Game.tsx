@@ -124,7 +124,6 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     };
     const onSubmit = () => {
         // do the selected images match a image group?
-        // todo: minor improvement ~ skip already correct groups
         setShakenImages([]);
         const matchedGroup = gameData.groups.find(({ images }) =>
             images.every((image) => selected.includes(image)),

@@ -150,13 +150,15 @@ export const gameData: GameData = {
     messagesOneAway: [
         {text: "Майже правильно [Almost correct]", audio: "Hanna.m4a", author: "Hanna"},
         {text: "So close!", audio: "Amy.m4a", author: "Amy"},
-        {text: "Lipsește unul! [You’re missing one!]", audio: "Roxy.m4a", author: "Roxy"},
+        // original spelling: "Lipsește unul!" (ș and ț are not in the Christmas font)
+        {text: "Lipseste unul! [You’re missing one!]", audio: "Roxy.m4a", author: "Roxy"},
         {text: "Ja, bijna! [Yes, almost!]", audio: "Noeska.m4a", author: "Noeska"},
         {text: "Nur noch eins! [Just one more!]", audio: "Thomas.m4a", author: "Thomas"},
         {text: "Des geht nå bessa [You can do better]", audio: "Helwig.m4a", author: "Helwig"},
         {text: "E e [no]", audio: "e_e_(no).wav", author: "Hauke"},
         {text: "No!", audio: "no.wav", author: "Laura"},
-        {text: "Špatně [Wrong]", audio: "špatně_(wrong).wav", author: "Jan"}
+        // original spelling: "Špatně" (Š and ě are not in the Christmas font)
+        {text: "Spatne [Wrong]", audio: "špatně_(wrong).wav", author: "Jan"}
     ],
     messagesCorrect: [
         {text: "Чудова робота [Great job]", audio: "Hanna.m4a", author: "Hanna"},
@@ -167,6 +169,7 @@ export const gameData: GameData = {
         {text: "Super! Bessa ois a sta am Schæd'l! [Great! Better than a stone onto your head!]", audio: "Helwig.m4a", author: "Helwig"},
         {text: "Wheeee!", audio: "wheeee_(happy).wav", author: "Hauke"},
         {text: "Yes!", audio: "yes.wav", author: "Laura"},
-        {text: "Dobře [Correct]", audio: "dobře_(correct).wav", author: "Jan"}
+        // original spelling: "Dobře" (ř is not in the Christmas font)
+        {text: "Dobre [Correct]", audio: "dobře_(correct).wav", author: "Jan"}
     ]
 };
