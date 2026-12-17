@@ -25,6 +25,10 @@ export type MessageGroup = {
 const initialSelected: string[] = [];
 // how long the "correct" message stays up before its exit animation
 const CORRECT_MESSAGE_MS = 2500;
+// "I Give Up": one unsolved group slides into place every REVEAL_STEP_MS,
+// then the solutions stay on screen for REVEAL_PAUSE_MS before the photo fades in
+const REVEAL_STEP_MS = 500;
+const REVEAL_PAUSE_MS = 1500;
 const numberGroups = 9;
 
 const Game = ({ gameData }: { gameData: GameData }) => {
@@ -34,11 +38,21 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const [isIntroOpen, setIntroOpen] = useState<boolean>(true);
     // the final photo fades in slowly only when it follows solving the last group
     const [isModalFading, setModalFading] = useState<boolean>(false);
-    const finalPhotoTimer = useRef<number | undefined>(undefined);
-    const cancelFinalPhoto = () => window.clearTimeout(finalPhotoTimer.current);
-    useEffect(() => cancelFinalPhoto, []);
+    // pending finale steps (group reveals, delayed photo); cancelled on restart/unmount
+    const finaleTimers = useRef<number[]>([]);
+    const cancelFinale = () => {
+        finaleTimers.current.forEach((t) => window.clearTimeout(t));
+        finaleTimers.current = [];
+    };
+    const later = (fn: () => void, ms: number) => {
+        finaleTimers.current.push(window.setTimeout(fn, ms));
+    };
+    useEffect(() => cancelFinale, []);
+    // true while "I Give Up" is revealing the groups; the board and controls ignore input
+    const [isRevealing, setRevealing] = useState<boolean>(false);
     const openModal = (fade: boolean) => {
-        cancelFinalPhoto();
+        cancelFinale();
+        setRevealing(false);
         setModalFading(fade);
         setModalOpen(true);
     };
@@ -50,6 +64,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     // represents which images the player has selected to guess
     const [selected, setSelected] = useState<string[]>(initialSelected); // none selected
     const toggleSelected = (value: string) => {
+        if (isRevealing) return;
         if (selected.includes(value)) {
             // remove if already selected
             setSelected(selected.filter((v) => v !== value));
@@ -78,18 +93,28 @@ const Game = ({ gameData }: { gameData: GameData }) => {
         setSubmitLocked(false);
     };
     const onReveal = () => {
-        setSolvedGroups(gameData.groups.map((image) => image.author));
-        setRemainingImages([]);
+        // animate to the solutions: the unsolved groups slide into place one by one,
+        // then the group photo fades in
+        cancelFinale();
+        setRevealing(true);
         setShakenImages([]);
         setSelected([]);
-        openModal(false);
+        const unsolved = gameData.groups.filter(({ author }) => !solvedGroups.includes(author));
+        unsolved.forEach((group, i) => {
+            later(() => {
+                setSolvedGroups((solved) => [...solved, group.author]);
+                setRemainingImages((images) => images.filter((image) => !group.images.includes(image)));
+            }, i * REVEAL_STEP_MS);
+        });
+        later(() => openModal(true), (unsolved.length - 1) * REVEAL_STEP_MS + REVEAL_PAUSE_MS);
     };
     const onReturnToFinalPhoto = () => {
         openModal(false);
     }
     // back to a fresh, reshuffled board (the intro is not shown again)
     const onRestart = () => {
-        cancelFinalPhoto();
+        cancelFinale();
+        setRevealing(false);
         setRemainingImages(shuffle(gameData.images));
         setSolvedGroups([]);
         setSelected([]);
@@ -114,11 +139,8 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             setSolvedGroups([...solvedGroups, matchedGroup.author]);
             if (solvedGroups.length + 1 === numberGroups) {
                 // let the last message play and leave first, then fade in the group photo
-                cancelFinalPhoto();
-                finalPhotoTimer.current = window.setTimeout(
-                    () => openModal(true),
-                    CORRECT_MESSAGE_MS + MESSAGE_LEAVE_MS,
-                );
+                cancelFinale();
+                later(() => openModal(true), CORRECT_MESSAGE_MS + MESSAGE_LEAVE_MS);
             }
 
             // Re-order the remaining images on the top row into the spots made vacant by the selected images.
@@ -173,17 +195,17 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                     />
                     {(solvedGroups.length < numberGroups) ? (
                         <div className="controls">
-                            <button onClick={onShuffle}>Shuffle</button>
-                            <button disabled={selected.length === 0} onClick={onDeselectAll}>
+                            <button disabled={isRevealing} onClick={onShuffle}>Shuffle</button>
+                            <button disabled={isRevealing || selected.length === 0} onClick={onDeselectAll}>
                                 Deselect All
                             </button>
                             <button
-                                disabled={submitLocked || selected.length < 4}
+                                disabled={isRevealing || submitLocked || selected.length < 4}
                                 onClick={onSubmit}
                             >
                                 Submit
                             </button>
-                            <button onClick={onReveal} className={"button-reveal"}>
+                            <button disabled={isRevealing} onClick={onReveal} className={"button-reveal"}>
                                 I Give Up
                             </button>
                         </div>
