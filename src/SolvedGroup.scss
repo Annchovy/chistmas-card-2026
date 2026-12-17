@@ -25,7 +25,7 @@
   gap: calc(var(--tile-w) * 0.08);
 
   color: var(--color-text);
-  border-radius: 8px;
+  border-radius: var(--tile-radius); // same as the picture tiles
   line-height: 1.2;
 
   .title {

@@ -30,8 +30,13 @@ $tile-aspect: 1.25; // width / height of a tile (images are 500x400)
   --cols: 9;
   --rows: 4;
 
-  // Space the grid may use: the whole container minus the control row below it
-  --avail-w: 100cqw;
+  // Room kept free on the left and right so a hovered tile at the edge (scaled by
+  // --tile-hover-scale, plus ~3% for the jingle tilt) never sticks out of the page and
+  // causes a scrollbar. 100cqw / cols is an upper bound for the tile width.
+  --hover-room: calc(((var(--tile-hover-scale) - 1) / 2 + 0.03) * 100cqw / var(--cols));
+
+  // Space the grid may use: the whole container minus the hover room and the control row
+  --avail-w: calc(100cqw - 2 * var(--hover-room));
   --avail-h: calc(100cqh - var(--controls-height) - var(--layout-gap));
 
   // Largest tile width that fits both horizontally and vertically (capped on huge screens)

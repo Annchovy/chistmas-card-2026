@@ -31,7 +31,10 @@
   /* ---- Layout tokens ---- */
   --page-padding: clamp(6px, 1.5vmin, 16px);
   --layout-gap: clamp(6px, 1.5vmin, 16px);   /* between heading, board, controls, footer */
-  --tile-gap: clamp(2px, 0.6vmin, 6px);      /* between tiles */
+  --tile-gap: clamp(3px, 0.5vmin, 6px);      /* between all tiles and solved columns */
+  --tile-radius: clamp(4px, 0.8vmin, 10px);  /* corners of picture tiles and solved columns */
+  --tile-hover-scale: 1.15;                   /* hovered picture grows over its neighbours */
+  --selected-border-width: clamp(3px, 0.45vmin, 5px); /* selection border, drawn inside the picture */
   --tile-max-w: 16rem;                       /* tiles stop growing on very large screens */
   --controls-height: 2.75rem;                /* height reserved for the button row */
 
