@@ -3,16 +3,18 @@ import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import "./MessageBox.scss";
 import { MESSAGE_LEAVE_MS } from "./UseMessageBox.tsx";
+import type { Character } from "./characters.ts";
 
 interface MessageBoxProps {
     isVisible: boolean;
     isLeaving: boolean;
     isCorrect: boolean;
+    character: Character | null;
     messageId: number;
     text: string;
 }
 
-export default function MessageBox({isVisible, isLeaving, isCorrect, messageId, text}: MessageBoxProps) {
+export default function MessageBox({isVisible, isLeaving, isCorrect, character, messageId, text}: MessageBoxProps) {
     if (!isVisible) {
         return <></>;
     }
@@ -29,6 +31,10 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, messageId, 
             className={classNames("message", isCorrect ? "correct" : "one-away", { leaving: isLeaving })}
             style={{ "--message-leave-duration": `${MESSAGE_LEAVE_MS}ms` } as CSSProperties}
         >
+            {character && (
+                // decorative: peeks over the top-right corner and moves with the box
+                <img className="message-character" src={character.src} alt="" aria-hidden="true"/>
+            )}
             <p>
                 {original}
                 {translation && (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gameData } from "./gameData.ts";
+import { HAPPY_CHARACTERS, SAD_CHARACTERS, pickCharacter, type Character } from "./characters.ts";
 
 const BASE_PATH_AUDIO = "/christmas-card-2026/audio";
 
@@ -10,6 +11,7 @@ export default function useMessageBox(): {
     isVisible: boolean;
     isLeaving: boolean;
     isCorrect: boolean;
+    character: Character | null;
     messageId: number;
     text: string;
     showMessage: (isCorrect: boolean, ms: number, author?: string) => void;
@@ -17,6 +19,8 @@ export default function useMessageBox(): {
     const [isVisible, setVisible] = useState(false);
     const [isLeaving, setLeaving] = useState(false);
     const [isCorrect, setCorrect] = useState(false);
+    // happy character for a solved group, grumpy one for a near miss; fixed for the message's lifetime
+    const [character, setCharacter] = useState<Character | null>(null);
     // increments per message so a new message restarts the entry animation
     const [messageId, setMessageId] = useState(0);
     const [text, setText] = useState("");
@@ -51,6 +55,7 @@ export default function useMessageBox(): {
         setVisible(true);
         setLeaving(false);
         setCorrect(isCorrect);
+        setCharacter(pickCharacter(isCorrect ? HAPPY_CHARACTERS : SAD_CHARACTERS));
         setText(messageText);
         setMessageId((id) => id + 1);
         timers.current.push(
@@ -66,6 +71,7 @@ export default function useMessageBox(): {
         isVisible,
         isLeaving,
         isCorrect,
+        character,
         messageId,
         text,
         showMessage

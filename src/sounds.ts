@@ -2,6 +2,7 @@
 //
 // Hover: a short wooden nutcracker tick. Click: the bell.
 // Denied (clicking a 5th tile while 4 are selected): a muffled bell, low "uh-uh".
+// Wrong (submitting a guess with fewer than 3 correct): a tuba "zonk" with a dull bell clunk.
 // Hover sounds only play on devices with a real mouse/trackpad, and browsers only allow
 // sound after the first click on the page (the intro's Start button).
 //
@@ -14,6 +15,7 @@ const AUDIO_PATH = "/christmas-card-2026/audio/generic"; // same base path as BA
 const HOVER_SOUND = { url: `${AUDIO_PATH}/hover-nutcracker-tick.mp3`, volume: 0.5 }; // volume 0..1
 const CLICK_SOUND = { url: `${AUDIO_PATH}/bell.mp3`, volume: 0.5 };
 const DENIED_SOUND = { url: `${AUDIO_PATH}/denied-muffled-bell.mp3`, volume: 0.5 };
+const WRONG_SOUND = { url: `${AUDIO_PATH}/wrong-tuba-zonk.mp3`, volume: 0.5 }; // low "bwah-bwaaah" + dull bell clunk
 
 type Sound = { url: string; volume: number };
 
@@ -40,7 +42,7 @@ const load = (url: string) => {
     }
     return buffers.get(url)!;
 };
-[HOVER_SOUND, CLICK_SOUND, DENIED_SOUND].forEach(({ url }) => load(url));
+[HOVER_SOUND, CLICK_SOUND, DENIED_SOUND, WRONG_SOUND].forEach(({ url }) => load(url));
 
 // Wake the audio context on the first click/tap/key anywhere (browsers require a gesture).
 let resuming: Promise<void> | null = null;
@@ -77,4 +79,8 @@ export const soundOnClick = () => {
 
 export const soundOnDenied = () => {
     play(DENIED_SOUND);
+};
+
+export const soundOnWrong = () => {
+    play(WRONG_SOUND);
 };

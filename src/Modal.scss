@@ -42,3 +42,20 @@
     flex: none;
   }
 }
+
+// After solving the last group: the whole overlay (background, photo, button) fades in
+.modal.fade-in[open] {
+  animation: modal-fade-in 2s ease both;
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.fade-in[open] {
+    animation-duration: 0.6s;
+  }
+}

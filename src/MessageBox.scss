@@ -30,6 +30,20 @@
     margin: 0;
   }
 
+  // Character illustration peeking over the top-right corner (happy for solved, grumpy for
+  // "one away"). Child of .message, so it pops in and whooshes away together with the box.
+  .message-character {
+    --character-size: clamp(83px, 16vmin, 150px);
+    position: absolute;
+    top: calc(var(--character-size) * -0.76);
+    right: calc(var(--character-size) * -0.34);
+    width: var(--character-size);
+    height: auto;
+    rotate: 8deg;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    animation: message-character-peek 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+  }
+
   .translation {
     font-size: 0.7em;
     font-weight: 500;
@@ -83,6 +97,14 @@
   }
 }
 
+@keyframes message-character-peek {
+  from {
+    opacity: 0;
+    translate: 0 40%;
+    scale: 0.5;
+  }
+}
+
 @keyframes message-whoosh-out {
   0% {
     transform: none;
@@ -106,6 +128,10 @@
 @media (prefers-reduced-motion: reduce) {
   .message {
     animation: none;
+
+    .message-character {
+      animation: none;
+    }
 
     &.leaving {
       animation: message-fade-out var(--message-leave-duration, 0.7s) ease forwards;

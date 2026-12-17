@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Board from "./Board.tsx";
 import Modal from "./Modal.tsx";
 import Intro from "./Intro.tsx";
 import MessageBox from "./MessageBox.tsx";
-import useMessageBox from "./UseMessageBox.tsx";
+import useMessageBox, { MESSAGE_LEAVE_MS } from "./UseMessageBox.tsx";
+import { soundOnWrong } from "./sounds.ts";
 import shuffle from "lodash.shuffle";
 import type { GameData } from "./gameData.ts";
 
@@ -22,6 +23,8 @@ export type MessageGroup = {
 };
 
 const initialSelected: string[] = [];
+// how long the "correct" message stays up before its exit animation
+const CORRECT_MESSAGE_MS = 2500;
 const numberGroups = 9;
 
 const Game = ({ gameData }: { gameData: GameData }) => {
@@ -29,7 +32,17 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const [shakenImages, setShakenImages] = useState<string[]>([]);
     const [isModalOpen, setModalOpen] = useState<boolean>(false);
     const [isIntroOpen, setIntroOpen] = useState<boolean>(true);
-    const { isVisible, isLeaving, isCorrect, messageId, text, showMessage } = useMessageBox();
+    // the final photo fades in slowly only when it follows solving the last group
+    const [isModalFading, setModalFading] = useState<boolean>(false);
+    const finalPhotoTimer = useRef<number | undefined>(undefined);
+    const cancelFinalPhoto = () => window.clearTimeout(finalPhotoTimer.current);
+    useEffect(() => cancelFinalPhoto, []);
+    const openModal = (fade: boolean) => {
+        cancelFinalPhoto();
+        setModalFading(fade);
+        setModalOpen(true);
+    };
+    const { isVisible, isLeaving, isCorrect, character, messageId, text, showMessage } = useMessageBox();
 
     // used to prevent double submission
     const [submitLocked, setSubmitLocked] = useState(false);
@@ -69,13 +82,14 @@ const Game = ({ gameData }: { gameData: GameData }) => {
         setRemainingImages([]);
         setShakenImages([]);
         setSelected([]);
-        setModalOpen(true);
+        openModal(false);
     };
     const onReturnToFinalPhoto = () => {
-        setModalOpen(true);
+        openModal(false);
     }
     // back to a fresh, reshuffled board (the intro is not shown again)
     const onRestart = () => {
+        cancelFinalPhoto();
         setRemainingImages(shuffle(gameData.images));
         setSolvedGroups([]);
         setSelected([]);
@@ -95,11 +109,16 @@ const Game = ({ gameData }: { gameData: GameData }) => {
         );
 
         if (matchedGroup) {
-            showMessage(true, 2500, matchedGroup.author);
+            showMessage(true, CORRECT_MESSAGE_MS, matchedGroup.author);
             setSelected([]);
             setSolvedGroups([...solvedGroups, matchedGroup.author]);
             if (solvedGroups.length + 1 === numberGroups) {
-                setModalOpen(true);
+                // let the last message play and leave first, then fade in the group photo
+                cancelFinalPhoto();
+                finalPhotoTimer.current = window.setTimeout(
+                    () => openModal(true),
+                    CORRECT_MESSAGE_MS + MESSAGE_LEAVE_MS,
+                );
             }
 
             // Re-order the remaining images on the top row into the spots made vacant by the selected images.
@@ -127,6 +146,9 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             setSubmitLocked(true);
             if (oneAway) {
                 showMessage(false, 2500, oneAway.author);
+            } else {
+                // fewer than 3 correct: just a sound (and the shake), no message box
+                soundOnWrong();
             }
         }
     };
@@ -138,7 +160,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                 isOpen={isIntroOpen}
                 onClose={() => setIntroOpen(false)}
                 hasCloseBtn={true}/>
-            <MessageBox isVisible={isVisible} isLeaving={isLeaving} isCorrect={isCorrect} messageId={messageId} text={text}/>
+            <MessageBox isVisible={isVisible} isLeaving={isLeaving} isCorrect={isCorrect} character={character} messageId={messageId} text={text}/>
             {/* size container: the board scales its tiles to fit this box (see Board.scss) */}
             <div className="board-area">
                 <div className="board-stack">
@@ -177,6 +199,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                         </div>
                         <Modal
                             isOpen={isModalOpen}
+                            fadeIn={isModalFading}
                             onClose={() => setModalOpen(false)}
                             hasCloseBtn={true}>
                         </Modal>
