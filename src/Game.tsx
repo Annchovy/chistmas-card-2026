@@ -162,7 +162,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                                 Submit
                             </button>
                             <button onClick={onReveal} className={"button-reveal"}>
-                                Solutions
+                                I Give Up
                             </button>
                         </div>
                     ) : (
