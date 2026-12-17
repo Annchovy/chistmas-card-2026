@@ -34,7 +34,7 @@ const Intro = ({ isOpen, hasCloseBtn, onClose}: IntroProps) => {
 
     return (
         <dialog className="intro" ref={modalRef} onKeyDown={handleKeyDown}>
-                <div className="title">The UiB VisGroup wishes you a Merry Christmas and invites you to solve our festive puzzle!</div>
+                <div className="title">The UiB VisGroup wishes you happy holidays and invites you to solve our festive puzzle!</div>
                 <div className="title">Identify nine groups of four that are connected by a hidden theme:)</div>
             <br/>
             {hasCloseBtn && (

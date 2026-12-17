@@ -7,7 +7,7 @@ function App() {
   return (
     <div>
         <Snowfall />
-      <h1 className="cursive-heading">Christmas Connections with VisGroup</h1>
+      <h1 className="cursive-heading">Holiday Connections with the Bergen VisGroup</h1>
       <div>
         <Game gameData={gameData} />
       </div>
