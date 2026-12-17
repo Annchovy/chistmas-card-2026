@@ -4,9 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/christmas-card-2026/visgroup-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Holiday Connections</title>
-    <script type="module" crossorigin src="/christmas-card-2026/assets/index-CN4V-U8L.js"></script>
-    <link rel="stylesheet" crossorigin href="/christmas-card-2026/assets/index-2BYpdpRz.css">
+      <title>Bergen VisGroup Holiday Greetings</title>
+    <script>
+      // Apply the colour theme before the first paint (no flash): the saved choice
+      // from the toggle, otherwise the system setting. Kept in sync by src/theme.ts.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script>
+    <script type="module" crossorigin src="/christmas-card-2026/assets/index-DukEd4B7.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmas-card-2026/assets/index-Ddf7xfWH.css">
   </head>
   <body>
     <div id="root"></div>
