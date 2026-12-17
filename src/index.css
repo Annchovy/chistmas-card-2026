@@ -2,6 +2,7 @@
   /* ---- Christmas palette (raw colours) ---- */
   --xmas-red-800: #8e1b22;   /* dark cranberry red */
   --xmas-red-700: #a8242c;   /* hover / pressed red */
+  --xmas-red-500: #e0313c;   /* vivid red: selected tiles */
   --xmas-red-400: #d94a52;   /* bright red: highlights on dark background */
   --xmas-red-200: #e8a0a4;   /* soft red: focus rings, link hover */
   --xmas-green-800: #1b5e3a; /* dark evergreen */
@@ -23,7 +24,8 @@
   --color-button-bg-hover: var(--xmas-green-700);
   --color-button-text: var(--xmas-snow);
   --color-accent: var(--xmas-red-800);       /* outlines, borders */
-  --color-selected: var(--xmas-red-400);     /* selected tile frame */
+  --color-selected: var(--xmas-red-500);     /* selected tile frame */
+  --color-selected-glow: rgba(224, 49, 60, 0.5); /* soft red glow inside selected tiles */
   --color-focus: var(--xmas-red-200);        /* keyboard focus ring */
   --color-link: var(--xmas-green-200);
   --color-link-hover: var(--xmas-red-200);
@@ -34,7 +36,7 @@
   --tile-gap: clamp(3px, 0.5vmin, 6px);      /* between all tiles and solved columns */
   --tile-radius: clamp(4px, 0.8vmin, 10px);  /* corners of picture tiles and solved columns */
   --tile-hover-scale: 1.15;                   /* hovered picture grows over its neighbours */
-  --selected-border-width: clamp(3px, 0.45vmin, 5px); /* selection border, drawn inside the picture */
+  --selected-border-width: clamp(4px, 0.6vmin, 7px); /* selection border, drawn inside the picture */
   --tile-max-w: 16rem;                       /* tiles stop growing on very large screens */
   --controls-height: 2.75rem;                /* height reserved for the button row */
 

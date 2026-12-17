@@ -36,6 +36,7 @@ const Board = ({
             toggleSelected(image);
           }}
           selected={selected.includes(image)}
+          blocked={!selected.includes(image) && selected.length >= 4}
           shaken={shakenImages.includes(image)}
         >
           <img src={`${BASE_PATH}images/${image}`} alt={image} className="w-full h-full object-cover"

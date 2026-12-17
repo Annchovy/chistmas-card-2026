@@ -32,21 +32,38 @@
     object-fit: cover;
   }
 
-  // Selection highlight: a border drawn *inside* the picture (on top of it),
-  // so selecting never changes the tile's size
+  // Selection highlight, drawn *inside* the picture so selecting never changes the tile's size.
+  // Decorated like the group photo: vivid red border, a thin white "chalk" line inside it,
+  // a soft red inner glow, and hand-drawn snowflakes in two corners.
   button::after {
     content: "";
     position: absolute;
     inset: 0;
     border: var(--selected-border-width) solid var(--color-selected);
     border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.9),
+      inset 0 0 calc(var(--selected-border-width) * 5) var(--selected-border-width) var(--color-selected-glow);
+    // large snowflake top right, small one bottom left (same size as before, now in two corners)
+    background:
+      url("./assets/selected-snowflake-large.svg") no-repeat right 5% top 6% / 34% auto,
+      url("./assets/selected-snowflake-small.svg") no-repeat left 6% bottom 7% / 18% auto;
     opacity: 0;
-    transition: opacity 0.15s ease;
+    scale: 1.08;
+    transition:
+      opacity 0.15s ease,
+      scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); // "stamped" on with a little bounce
     pointer-events: none;
   }
 
   &.selected button::after {
     opacity: 1;
+    scale: 1;
+  }
+
+  // Four tiles are already selected: this one can't be added
+  &.blocked button {
+    cursor: not-allowed;
   }
 
   // Shimmer: a soft band of light sweeping across on hover (same as the buttons)
@@ -81,8 +98,8 @@
       transform: translateX(120%);
       transition: transform 0.7s ease;
     }
-    // Click: squish back down a bit, like the buttons
-    &:active button {
+    // Click: squish back down a bit, like the buttons (not on blocked tiles: nothing happens there)
+    &:not(.blocked):active button {
       scale: 1.02;
       animation: none;
       transition-duration: 0.08s;
