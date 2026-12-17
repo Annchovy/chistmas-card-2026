@@ -18,6 +18,7 @@ export type ImageGroup = {
 export type MessageGroup = {
     text: string;
     audio: string;
+    author: string; // matches ImageGroup.author; picks the message for that person's group
 };
 
 const initialSelected: string[] = [];
@@ -85,7 +86,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
         );
 
         if (matchedGroup) {
-            showMessage(true, 2500);
+            showMessage(true, 2500, matchedGroup.author);
             setSelected([]);
             setSolvedGroups([...solvedGroups, matchedGroup.author]);
             if (solvedGroups.length + 1 === numberGroups) {
@@ -116,7 +117,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             });
             setSubmitLocked(true);
             if (oneAway) {
-                showMessage(false, 2500);
+                showMessage(false, 2500, oneAway.author);
             }
         }
     };

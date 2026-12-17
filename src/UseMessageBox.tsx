@@ -12,7 +12,7 @@ export default function useMessageBox(): {
     isCorrect: boolean;
     messageId: number;
     text: string;
-    showMessage: (isCorrect: boolean, ms: number) => void;
+    showMessage: (isCorrect: boolean, ms: number, author?: string) => void;
 } {
     const [isVisible, setVisible] = useState(false);
     const [isLeaving, setLeaving] = useState(false);
@@ -32,8 +32,12 @@ export default function useMessageBox(): {
     const messagesCorrect = gameData.messagesCorrect;
 
     // ms = how long the message stays fully visible before the exit animation starts
-    const showMessage = (isCorrect: boolean, ms: number): void => {
-        const messages = isCorrect ? messagesCorrect : messagesOneAway;
+    // author = whose group the guess was about; their message is used if there is one,
+    //          otherwise a random message from the whole list
+    const showMessage = (isCorrect: boolean, ms: number, author?: string): void => {
+        const allMessages = isCorrect ? messagesCorrect : messagesOneAway;
+        const authorMessages = allMessages.filter((m) => m.author === author);
+        const messages = authorMessages.length > 0 ? authorMessages : allMessages;
         const audio_directory = isCorrect ? 'correct-solution' :'one-away';
         const index = Math.floor(Math.random() * messages.length);
         const messageText = messages[index].text;

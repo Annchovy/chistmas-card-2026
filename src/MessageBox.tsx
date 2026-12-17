@@ -15,13 +15,25 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, messageId, 
     if (!isVisible) {
         return <></>;
     }
+    // "Original [Translation]" -> original on the first line, translation on the next
+    const match = text.match(/^(.*?)\s*(\[.*\])$/);
+    const original = match ? match[1] : text;
+    const translation = match ? match[2] : null;
     return (
         <div
             key={messageId}
             className={classNames("message", isCorrect ? "correct" : "one-away", { leaving: isLeaving })}
             style={{ "--message-leave-duration": `${MESSAGE_LEAVE_MS}ms` } as CSSProperties}
         >
-            <p>{text}</p>
+            <p>
+                {original}
+                {translation && (
+                    <>
+                        <br />
+                        <span className="translation">{translation}</span>
+                    </>
+                )}
+            </p>
         </div>
     );
 }
