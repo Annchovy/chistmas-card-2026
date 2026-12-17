@@ -151,22 +151,22 @@ export const gameData: GameData = {
         {text: "Майже правильно [Almost correct]", audio: "Hanna.m4a"},
         {text: "So close!", audio: "Amy.m4a"},
         {text: "Lipsește unul! [You’re missing one!]", audio: "Roxy.m4a"},
-        /*{text: "", audio: "Noeska.m4a"},
-        {text: "", audio: "Thomas.m4a"},*/
+        {text: "Ja, bijna! [Yes, almost!]", audio: "Noeska.m4a"},
+        {text: "Nur noch eins [Just one more]", audio: "Thomas.m4a"},
         {text: "Des geht nå bessa [You can do better]", audio: "Helwig.m4a"},
         {text: "E e (no)", audio: "e_e_(no).wav"},
         {text: "No!", audio: "no.wav"},
-        {text: "Špatně [Wrong]", audio: "špatně_(wrong).wav"},
+        {text: "Špatně [Wrong]", audio: "špatně_(wrong).wav"},
     ],
     messagesCorrect: [
         {text: "Чудова робота [Great job]", audio: "Hanna.m4a"},
         {text: "You got it!", audio: "Amy.m4a"},
         {text: "Bravo!", audio: "Roxy.m4a"},
-        /*{text: "", audio: "Noeska.m4a"},
-        {text: "", audio: "Thomas.m4a"},*/
+        {text: "Goed gedaan! [Well done!]", audio: "Noeska.m4a"},
+        {text: "Super", audio: "Thomas.m4a"},
         {text: "Super! Bessa ois a sta am Schæd'l! [Great! Better than a stone onto your head!]", audio: "Helwig.m4a"},
         {text: "Wheeee!", audio: "wheeee_(happy).wav"},
         {text: "Yes!", audio: "yes.wav"},
-        {text: "Dobře [Correct]", audio: "dobře_(correct).wav"},
+        {text: "Dobře [Correct]", audio: "dobře_(correct).wav"},
     ]
 };
