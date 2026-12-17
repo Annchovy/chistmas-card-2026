@@ -39,8 +39,7 @@ const Board = ({
           blocked={!selected.includes(image) && selected.length >= 4}
           shaken={shakenImages.includes(image)}
         >
-          <img src={`${BASE_PATH}images/${image}`} alt={image} className="w-full h-full object-cover"
-               onLoad={() => console.log("Image loaded:", image)}
+          <img src={`${BASE_PATH}images/${image}`} alt={image}
                onError={() => console.error("Image failed:", image)}/>
 
         </Item>

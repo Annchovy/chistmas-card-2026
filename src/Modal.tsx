@@ -38,7 +38,7 @@ const Modal = ({ isOpen, hasCloseBtn, onClose}: ModalProps) => {
         <dialog className={'modal'} ref={modalRef} onKeyDown={handleKeyDown}>
             <img src={`${BASE_PATH}images/VisGroup.png`} alt={'group photo'}/>
             {hasCloseBtn && (
-                <button className="modal-close-btn" onClick={handleCloseModal}> Return to the solutions </button>
+                <button className="modal-close-btn" onClick={handleCloseModal}> Show Solutions </button>
             )}
         </dialog>
     );

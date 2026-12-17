@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import "./MessageBox.scss";
 import { MESSAGE_LEAVE_MS } from "./UseMessageBox.tsx";
@@ -20,8 +21,11 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, messageId, 
     const original = match ? match[1] : text;
     const translation = match ? match[2] : null;
     return (
+        <Fragment key={messageId}>
+        {/* dims the page behind the message; a plain overlay is much cheaper to animate than a huge shadow */}
+        <div className={classNames("message-scrim", { leaving: isLeaving })}
+             style={{ "--message-leave-duration": `${MESSAGE_LEAVE_MS}ms` } as CSSProperties}/>
         <div
-            key={messageId}
             className={classNames("message", isCorrect ? "correct" : "one-away", { leaving: isLeaving })}
             style={{ "--message-leave-duration": `${MESSAGE_LEAVE_MS}ms` } as CSSProperties}
         >
@@ -35,5 +39,6 @@ export default function MessageBox({isVisible, isLeaving, isCorrect, messageId, 
                 )}
             </p>
         </div>
+        </Fragment>
     );
 }

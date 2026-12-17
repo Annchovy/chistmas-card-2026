@@ -38,7 +38,7 @@ const Intro = ({ isOpen, hasCloseBtn, onClose}: IntroProps) => {
                 <div className="title">Identify nine groups of four that are connected by a hidden theme:)</div>
             <br/>
             {hasCloseBtn && (
-                <button className="button-start" onClick={handleCloseModal}> Start connecting! </button>
+                <button className="button-start" onClick={handleCloseModal}> Start Connecting! </button>
             )}
         </dialog>
     );
