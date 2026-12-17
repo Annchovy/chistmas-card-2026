@@ -1,11 +1,40 @@
 :root {
+  /* ---- Christmas palette (raw colours) ---- */
+  --xmas-red-800: #8e1b22;   /* dark cranberry red */
+  --xmas-red-700: #a8242c;   /* hover / pressed red */
+  --xmas-red-400: #d94a52;   /* bright red: highlights on dark background */
+  --xmas-red-200: #e8a0a4;   /* soft red: focus rings, link hover */
+  --xmas-green-800: #1b5e3a; /* dark evergreen */
+  --xmas-green-700: #237047; /* hover green */
+  --xmas-green-400: #3fa66b; /* bright green: highlights on dark background */
+  --xmas-green-200: #8fd1a8; /* soft green: links */
+  --xmas-snow: #ffffff;
+  --xmas-charcoal: #252624;  /* dark-mode page background */
+
+  /* ---- Semantic tokens (use these in components) ---- */
+  --color-bg: var(--xmas-charcoal);
+  --color-text: var(--xmas-snow);
+  --color-surface: rgba(37, 38, 36, 0.97);   /* full-screen intro dialog */
+  --color-surface-text: var(--xmas-snow);
+  --color-overlay: rgba(37, 38, 36, 0.85);   /* final-photo dialog behind the image */
+  --color-scrim: rgba(0, 0, 0, 0.45);        /* page dimming behind the message box */
+  --color-text-muted: #888;
+  --color-button-bg: var(--xmas-green-800);
+  --color-button-bg-hover: var(--xmas-green-700);
+  --color-button-text: var(--xmas-snow);
+  --color-accent: var(--xmas-red-800);       /* outlines, borders */
+  --color-selected: var(--xmas-red-400);     /* selected tile frame */
+  --color-focus: var(--xmas-red-200);        /* keyboard focus ring */
+  --color-link: var(--xmas-green-200);
+  --color-link-hover: var(--xmas-red-200);
+
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   color-scheme: light dark;
-  color: #FFFFFF;
-  background-color: #070738;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,11 +44,11 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--color-link);
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: var(--color-link-hover);
 }
 
 body {
@@ -45,35 +74,109 @@ h1 {
   }
 }
 
+/* Shared by every <button>, including image tiles */
 button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/*
+ * "Button-styled" buttons: everything except the image tiles (.item button).
+ * Wrapped in :where() so specificity stays 0 and component classes such as
+ * .button-reveal can still add spacing.
+ */
+:where(button:not(.item button)) {
+  position: relative;
+  overflow: hidden;
   border-radius: 8px;
-  border: 1px solid transparent;
+  border: none;
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #363BC9;
-  cursor: pointer;
-  transition: border-color 0.25s;
+  color: var(--color-button-text);
+  background-color: var(--color-button-bg);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* slight overshoot = bouncy */
 }
-button:hover {
-  /*border-color: #646cff;*/
+
+/* Shimmer: a soft band of light that sweeps across on hover, like frost catching light */
+:where(button:not(.item button))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
 }
-button:focus,
-button:focus-visible {
-  /*outline: none;*/
-  /*outline: 4px auto -webkit-focus-ring-color;*/
+
+/* Hover: lift up and give a little bell-like jingle */
+:where(button:not(.item button):not(:disabled):hover) {
+  background-color: var(--color-button-bg-hover);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+  animation: button-jingle 0.5s ease-in-out;
+}
+:where(button:not(.item button):not(:disabled):hover)::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+
+/* Click: squish down like pressing a soft gift box */
+:where(button:not(.item button):not(:disabled):active) {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  animation: none;
+  transition-duration: 0.08s;
+}
+
+/* Keyboard focus: drawn inside the button, no separate ring around it */
+:where(button:not(.item button)):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+}
+
+:where(button:not(.item button):disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@keyframes button-jingle {
+  0%   { rotate: 0deg; }
+  25%  { rotate: -2deg; }
+  50%  { rotate: 1.5deg; }
+  75%  { rotate: -0.75deg; }
+  100% { rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button:not(.item button)) {
+    transition: background-color 0.25s ease;
+    animation: none !important;
+    transform: none !important;
+  }
+  :where(button:not(.item button))::after {
+    display: none;
+  }
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #363BC9;
+    --color-text: var(--xmas-charcoal);
+    --color-bg: #ffffff;
+    --color-surface: rgba(255, 255, 255, 0.95);
+    --color-surface-text: #000000;
+    --color-overlay: rgba(255, 255, 255, 0.6);
+    --color-scrim: rgba(0, 0, 0, 0.2);
+    --color-link: var(--xmas-green-800);
+    --color-link-hover: var(--xmas-red-800);
   }
 }

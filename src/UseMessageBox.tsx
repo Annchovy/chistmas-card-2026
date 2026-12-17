@@ -1,19 +1,37 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gameData } from "./gameData.ts";
 
 const BASE_PATH_AUDIO = "/christmas-card-2026/audio";
 
+// How long the exit animation runs (ms). Passed to CSS as --message-leave-duration.
+export const MESSAGE_LEAVE_MS = 700;
+
 export default function useMessageBox(): {
     isVisible: boolean;
+    isLeaving: boolean;
+    isCorrect: boolean;
+    messageId: number;
     text: string;
     showMessage: (isCorrect: boolean, ms: number) => void;
 } {
     const [isVisible, setVisible] = useState(false);
+    const [isLeaving, setLeaving] = useState(false);
+    const [isCorrect, setCorrect] = useState(false);
+    // increments per message so a new message restarts the entry animation
+    const [messageId, setMessageId] = useState(0);
     const [text, setText] = useState("");
+    const timers = useRef<number[]>([]);
+
+    const clearTimers = () => {
+        timers.current.forEach((t) => window.clearTimeout(t));
+        timers.current = [];
+    };
+    useEffect(() => clearTimers, []);
 
     const messagesOneAway = gameData.messagesOneAway;
     const messagesCorrect = gameData.messagesCorrect;
 
+    // ms = how long the message stays fully visible before the exit animation starts
     const showMessage = (isCorrect: boolean, ms: number): void => {
         const messages = isCorrect ? messagesCorrect : messagesOneAway;
         const audio_directory = isCorrect ? 'correct-solution' :'one-away';
@@ -24,15 +42,27 @@ export default function useMessageBox(): {
         audio.play().catch((err) => {
             console.error("Audio playback failed:", err);
         });
+
+        clearTimers();
         setVisible(true);
+        setLeaving(false);
+        setCorrect(isCorrect);
         setText(messageText);
-        setTimeout(() => {
-            setVisible(false);
-        }, ms);
+        setMessageId((id) => id + 1);
+        timers.current.push(
+            window.setTimeout(() => setLeaving(true), ms),
+            window.setTimeout(() => {
+                setVisible(false);
+                setLeaving(false);
+            }, ms + MESSAGE_LEAVE_MS),
+        );
     };
 
     return {
         isVisible,
+        isLeaving,
+        isCorrect,
+        messageId,
         text,
         showMessage
     };

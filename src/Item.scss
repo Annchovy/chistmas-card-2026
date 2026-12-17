@@ -10,7 +10,8 @@
     overflow: hidden;
     display: block;
     border: none;
-    background-color: #070738;
+    border-radius: 8px;
+    background-color: var(--color-bg);
   }
 
   img {
@@ -23,7 +24,7 @@
 
   &.selected {
     button {
-      background-color: #A1A1FF;
+      background-color: var(--color-selected);
     }
   }
 

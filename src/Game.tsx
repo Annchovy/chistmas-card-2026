@@ -28,7 +28,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const [shakenImages, setShakenImages] = useState<string[]>([]);
     const [isModalOpen, setModalOpen] = useState<boolean>(false);
     const [isIntroOpen, setIntroOpen] = useState<boolean>(true);
-    const { isVisible, text, showMessage } = useMessageBox();
+    const { isVisible, isLeaving, isCorrect, messageId, text, showMessage } = useMessageBox();
 
     // used to prevent double submission
     const [submitLocked, setSubmitLocked] = useState(false);
@@ -85,7 +85,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
         );
 
         if (matchedGroup) {
-            showMessage(true, 2000);
+            showMessage(true, 2500);
             setSelected([]);
             setSolvedGroups([...solvedGroups, matchedGroup.author]);
             if (solvedGroups.length + 1 === numberGroups) {
@@ -116,7 +116,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
             });
             setSubmitLocked(true);
             if (oneAway) {
-                showMessage(false, 2000);
+                showMessage(false, 2500);
             }
         }
     };
@@ -128,7 +128,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                 isOpen={isIntroOpen}
                 onClose={() => setIntroOpen(false)}
                 hasCloseBtn={true}/>
-            <MessageBox isVisible={isVisible} text={text}/>
+            <MessageBox isVisible={isVisible} isLeaving={isLeaving} isCorrect={isCorrect} messageId={messageId} text={text}/>
             <div className={"space-block"}></div>
             <div>
                 <Board

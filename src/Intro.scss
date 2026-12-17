@@ -1,25 +1,50 @@
 .intro {
+  /* Fill the entire viewport (override the browser's default modal sizing/margins) */
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 60%;
-  height: 60%;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* accounts for mobile browser toolbars where supported */
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  box-sizing: border-box;
   z-index: 10000;
   padding: 2rem;
-  background-color: rgba(255, 255, 255, 0.95);
-  align-content: center;
-  border: 15px solid #A1A1FF;
-  border-radius: 10px;
+  background-color: var(--color-surface);
+  border: 15px solid var(--color-accent);
+  border-radius: 0;
+
+  /* Centre content vertically and horizontally.
+     Only while open: a closed <dialog> must keep the browser's display: none. */
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 
   .title {
+    max-width: 900px; /* keep lines readable on wide screens */
     font-size: 2rem;
-    color: rgba(0, 0, 0);
+    color: var(--color-surface-text);
     //font-weight: bold;
     padding: 1rem 10%;
   }
 
   .button-start {
     margin-top: 1rem;
-    font-size: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  .intro {
+    padding: 1rem;
+    border-width: 8px;
+
+    .title {
+      font-size: 1.4rem;
+      padding: 0.75rem 0;
+    }
   }
 }
