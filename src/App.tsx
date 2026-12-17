@@ -9,7 +9,7 @@ function App() {
     <div className="app">
       <Snowfall />
       <ThemeToggle />
-      <h1 className="cursive-heading">Christmas Connections with the Bergen VisGroup</h1>
+      <h1 className="cursive-heading">Holiday Connections with the Bergen VisGroup</h1>
       <main className="game-area">
         <Game gameData={gameData} />
       </main>
