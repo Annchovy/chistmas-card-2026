@@ -26,6 +26,8 @@
   --color-accent: var(--xmas-red-800);       /* outlines, borders */
   --color-selected: var(--xmas-red-500);     /* selected tile frame */
   --color-selected-glow: rgba(224, 49, 60, 0.5); /* soft red glow inside selected tiles */
+  --color-hint-add: #2fae64;                 /* "+" hint: add this card */
+  --color-hint-remove: var(--xmas-red-500);  /* "−" hint: remove this card */
   --color-link: var(--xmas-green-200);
   --color-link-hover: var(--xmas-red-200);
 
@@ -159,6 +161,28 @@ button {
   opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+/* Hint on the Submit button (all four selected cards match): it hops (hints.ts) and glows */
+.hint-submit {
+  animation: hint-submit-glow 1.2s ease both !important;
+}
+@keyframes hint-submit-glow {
+  0%, 100% { box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+  15%, 75% { box-shadow: 0 0 0 3px var(--xmas-snow), 0 0 18px 6px var(--color-hint-add); }
+}
+
+/* Text only for screen readers (e.g. hint announcements) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @keyframes button-jingle {

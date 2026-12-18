@@ -48,8 +48,24 @@
   height: var(--controls-height);
 }
 
-.button-reveal {
+/* the help buttons (Hint, I Give Up) sit apart from the game buttons */
+.button-hint {
   margin-left: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+/* an invisible text character, so the button keeps the text buttons' height when only the icon shows */
+.button-hint::before {
+  content: "\200b";
+  width: 0;
+}
+
+.hint-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
 }
 
 .foot-disclaimer {
@@ -58,12 +74,34 @@
   color: var(--color-text-muted);
 }
 
-@media only screen and (max-width: 420px) {
-  .controls button {
-    font-size: 0.85rem;
-    padding: 0.55em 0.8em;
+/* phones: five buttons on one row -> slightly smaller buttons, and Hint shows only its icon */
+@media only screen and (max-width: 620px) {
+  .controls {
+    gap: 0.35rem;
   }
-  .button-reveal {
-    margin-left: 0.5rem;
+  .controls button {
+    font-size: 0.8rem;
+    padding: 0.55em 0.7em;
+  }
+  .button-hint {
+    margin-left: 0.4rem;
+    padding-inline: 0.6em;
+  }
+  .hint-label {
+    display: none;
+  }
+}
+
+/* very small phones (e.g. 320 px wide) */
+@media only screen and (max-width: 350px) {
+  .controls {
+    gap: 0.25rem;
+  }
+  .controls button {
+    font-size: 0.7rem;
+    padding: 0.55em 0.45em;
+  }
+  .button-hint {
+    margin-left: 0.25rem;
   }
 }

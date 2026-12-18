@@ -4,6 +4,7 @@ import "./Board.scss";
 import Item from "./Item.tsx";
 import SolvedGroup from "./SolvedGroup.tsx";
 import type { ImageGroup } from "./Game.tsx";
+import { cardName, type Hint } from "./hints.ts";
 
 const BASE_PATH = "/christmas-card-2026/";
 
@@ -13,6 +14,7 @@ type BoardProps = {
   toggleSelected: (value: string) => void;
   solvedGroupData: ImageGroup[];
   shakenImages: string[];
+  hint: (Hint & { id: number }) | null; // the hint on screen, if any
 };
 
 const Board = ({
@@ -21,6 +23,7 @@ const Board = ({
     solvedGroupData,
     toggleSelected,
     shakenImages,
+    hint,
 }: BoardProps) => {
   const [parent] = useAutoAnimate({ duration: 400 });
 
@@ -32,6 +35,9 @@ const Board = ({
       {images.map((image) => (
         <Item
           key={image}
+          card={image}
+          hintKind={hint && hint.kind !== "submit" && hint.cards.includes(image) ? hint.kind : null}
+          hintId={hint?.id}
           itemOnClick={() => {
             toggleSelected(image);
           }}
@@ -39,7 +45,7 @@ const Board = ({
           blocked={!selected.includes(image) && selected.length >= 4}
           shaken={shakenImages.includes(image)}
         >
-          <img src={`${BASE_PATH}images/${image}`} alt={image}
+          <img src={`${BASE_PATH}images/${image}`} alt={cardName(image)}
                onError={() => console.error("Image failed:", image)}/>
 
         </Item>

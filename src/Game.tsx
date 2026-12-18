@@ -4,8 +4,10 @@ import Modal from "./Modal.tsx";
 import Intro from "./Intro.tsx";
 import MessageBox from "./MessageBox.tsx";
 import useMessageBox, { MESSAGE_LEAVE_MS } from "./UseMessageBox.tsx";
-import { soundOnWrong } from "./sounds.ts";
+import { soundOnHintAdd, soundOnHintRemove, soundOnWrong } from "./sounds.ts";
+import { HINT_DURATION_MS, cardName, computeHint, hintHop, makeHintChoices, type Hint, type HintChoices } from "./hints.ts";
 import shuffle from "lodash.shuffle";
+import classNames from "classnames";
 import type { GameData } from "./gameData.ts";
 
 export type ImageGroup = {
@@ -82,6 +84,48 @@ const Game = ({ gameData }: { gameData: GameData }) => {
     const solvedGroupData = gameData.groups.filter(({ author }) =>
         solvedGroups.includes(author),
     );
+
+    // ---- hints (see hints.ts): only ever highlight cards, never change the game ----
+    // the hint currently on screen; `id` restarts the badge animation on every press
+    const [activeHint, setActiveHint] = useState<(Hint & { id: number }) | null>(null);
+    const [hintAnnouncement, setHintAnnouncement] = useState(""); // for screen readers
+    // random choices for the current selection (same hint on every press); reset when it changes
+    const hintChoices = useRef<HintChoices | null>(null);
+    const hintTimer = useRef<number | undefined>(undefined);
+    const submitRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        hintChoices.current = null;
+        window.clearTimeout(hintTimer.current);
+        setActiveHint(null);
+    }, [selected, solvedGroups]);
+    useEffect(() => () => window.clearTimeout(hintTimer.current), []);
+
+    const onHint = () => {
+        const unsolved = gameData.groups.filter(({ author }) => !solvedGroups.includes(author));
+        hintChoices.current ??= makeHintChoices(unsolved);
+        const hint = computeHint(unsolved, selected, hintChoices.current);
+        if (!hint) return;
+
+        if (hint.kind === "-") soundOnHintRemove();
+        else soundOnHintAdd();
+        const names = hint.cards.map(cardName).join(", ");
+        setHintAnnouncement(
+            hint.kind === "submit" ? "Hint: your selection is a group. Submit it!"
+            : hint.kind === "+" ? `Hint: try adding ${names}.`
+            : `Hint: try removing ${names}.`,
+        );
+
+        // the hop: all hinted cards together (or the Submit button)
+        if (hint.kind === "submit") {
+            hintHop(submitRef.current);
+        } else {
+            hint.cards.forEach((card) =>
+                hintHop(document.querySelector(`.item[data-card="${CSS.escape(card)}"] button`)));
+        }
+        setActiveHint({ ...hint, id: Date.now() });
+        window.clearTimeout(hintTimer.current);
+        hintTimer.current = window.setTimeout(() => setActiveHint(null), HINT_DURATION_MS);
+    };
 
     // button event functions
     const onShuffle = () => {
@@ -181,11 +225,14 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                 isOpen={isIntroOpen}
                 onClose={() => setIntroOpen(false)}
                 hasCloseBtn={true}/>
+            {/* screen-reader announcement of the latest hint */}
+            <div className="visually-hidden" aria-live="polite">{hintAnnouncement}</div>
             <MessageBox isVisible={isVisible} isLeaving={isLeaving} isCorrect={isCorrect} character={character} messageId={messageId} text={text}/>
             {/* size container: the board scales its tiles to fit this box (see Board.scss) */}
             <div className="board-area">
                 <div className="board-stack">
                     <Board
+                        hint={activeHint}
                         images={remainingImages}
                         selected={selected}
                         solvedGroupData={solvedGroupData}
@@ -199,10 +246,20 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                                 Deselect All
                             </button>
                             <button
+                                ref={submitRef}
+                                className={classNames({ "hint-submit": activeHint?.kind === "submit" })}
                                 disabled={isRevealing || submitLocked || selected.length < 4}
                                 onClick={onSubmit}
                             >
                                 Submit
+                            </button>
+                            <button disabled={isRevealing} onClick={onHint} className="button-hint" aria-label="Hint">
+                                <svg className="hint-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    {/* lightbulb with a little sparkle */}
+                                    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"
+                                          fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                                <span className="hint-label">Hint</span>
                             </button>
                             <button disabled={isRevealing} onClick={onReveal} className={"button-reveal"}>
                                 I Give Up
