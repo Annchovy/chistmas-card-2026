@@ -23,19 +23,18 @@ type Sound = { url: string; volume: number };
 
 const canHover = () => window.matchMedia("(hover: hover)").matches;
 
-// One shared audio context; it starts "suspended" until the first user gesture.
-const context = typeof AudioContext !== "undefined" ? new AudioContext() : null;
-
-// Download + decode every sound once, as soon as the module loads.
+// Download + decode every sound once, as soon as the module loads. Decoding uses an *offline*
+// context: unlike a real AudioContext, browsers allow it before the first user gesture.
+const decoder = typeof OfflineAudioContext !== "undefined" ? new OfflineAudioContext(1, 1, 44100) : null;
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
 const load = (url: string) => {
-    if (!context) return Promise.resolve(null);
+    if (!decoder) return Promise.resolve(null);
     if (!buffers.has(url)) {
         buffers.set(
             url,
             fetch(url)
                 .then((r) => r.arrayBuffer())
-                .then((data) => context.decodeAudioData(data))
+                .then((data) => decoder.decodeAudioData(data))
                 .catch((err) => {
                     console.error("Could not load sound:", url, err);
                     return null;
@@ -46,27 +45,37 @@ const load = (url: string) => {
 };
 [HOVER_SOUND, CLICK_SOUND, DENIED_SOUND, WRONG_SOUND, HINT_SOUND].forEach(({ url }) => load(url));
 
-// Wake the audio context on the first click/tap/key anywhere (browsers require a gesture).
-let resuming: Promise<void> | null = null;
+// The shared audio context is created on the first real user gesture; creating it earlier makes
+// Chrome log "The AudioContext was not allowed to start".
+let context: AudioContext | null = null;
+
+// Create or wake the context on every gesture where it isn't running. Always retry, and never wait
+// for an earlier resume(): in Chrome, a resume() the browser didn't accept as a gesture (a touch
+// pointerdown, the Escape key) stays pending, so waiting for it could mute the sounds for good.
 const unlock = () => {
-    if (context && context.state === "suspended" && !resuming) {
-        resuming = context.resume().catch(() => {}).finally(() => (resuming = null));
-    }
+    if (typeof AudioContext === "undefined") return;
+    if (navigator.userActivation && !navigator.userActivation.isActive) return; // not a gesture that allows sound
+    context ??= new AudioContext();
+    if (context.state !== "running") context.resume().catch(() => {});
 };
 ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((type) => window.addEventListener(type, unlock, { capture: true }));
 
+// A sound that can't start within this time is dropped, so nothing plays long after its click.
+const MAX_DELAY_MS = 500;
+
 // Fire and forget: overlapping plays are fine, nothing ever waits for a sound.
 const play = ({ url, volume }: Sound) => {
-    if (!context) return;
-    // before any gesture: stay silent (rather than queueing sounds that would play later)
-    if (context.state !== "running" && !resuming) return;
-    Promise.all([load(url), resuming]).then(([buffer]) => {
-        if (!buffer || context.state !== "running") return;
-        const source = context.createBufferSource();
-        const gain = context.createGain();
+    const ctx = context;
+    if (!ctx) return; // before any gesture: stay silent
+    const requested = performance.now();
+    const ready = ctx.state === "running" ? null : ctx.resume().catch(() => {});
+    Promise.all([load(url), ready]).then(([buffer]) => {
+        if (!buffer || ctx.state !== "running" || performance.now() - requested > MAX_DELAY_MS) return;
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
         source.buffer = buffer;
         gain.gain.value = volume;
-        source.connect(gain).connect(context.destination);
+        source.connect(gain).connect(ctx.destination);
         source.start();
     });
 };
