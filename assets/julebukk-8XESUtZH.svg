@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 240 260">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5 {
+        fill: none;
+      }
+
+      .st6 {
+        stroke: #b8c6d6;
+        stroke-width: .6px;
+      }
+
+      .st6, .st7 {
+        fill: #fff;
+      }
+
+      .st8 {
+        opacity: .18;
+      }
+
+      .st8, .st9, .st10 {
+        isolation: isolate;
+      }
+
+      .st11 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st12 {
+        fill: url(#linear-gradient6);
+      }
+
+      .st13 {
+        fill: url(#linear-gradient8);
+      }
+
+      .st14 {
+        fill: url(#linear-gradient7);
+      }
+
+      .st15 {
+        fill: url(#linear-gradient5);
+      }
+
+      .st16 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st17 {
+        fill: #a82630;
+      }
+
+      .st18 {
+        fill: #8a6326;
+      }
+
+      .st19 {
+        stroke: #fff;
+        stroke-width: 1.8px;
+      }
+
+      .st19, .st1, .st2, .st3, .st4 {
+        stroke-linecap: round;
+      }
+
+      .st20 {
+        fill: url(#linear-gradient);
+      }
+
+      .st1 {
+        stroke-width: 5px;
+      }
+
+      .st1, .st5 {
+        stroke: #c8303a;
+      }
+
+      .st2 {
+        stroke: url(#linear-gradient1);
+      }
+
+      .st2, .st3 {
+        stroke-width: 14px;
+      }
+
+      .st3 {
+        stroke: url(#linear-gradient2);
+      }
+
+      .st4 {
+        stroke: #8a6326;
+        stroke-width: 2.5px;
+      }
+
+      .st21 {
+        fill: #8e1b22;
+      }
+
+      .st22 {
+        fill: #c8303a;
+      }
+
+      .st9 {
+        fill: #6f141a;
+        opacity: .35;
+      }
+
+      .st5 {
+        stroke-width: 6px;
+      }
+
+      .st23 {
+        fill: #2b1d10;
+      }
+
+      .st24 {
+        fill: url(#stalksV1);
+      }
+
+      .st10 {
+        opacity: .55;
+        stroke: #b28534;
+      }
+
+      .st25 {
+        fill: url(#stalksV);
+      }
+
+      .st26 {
+        fill: url(#stalksH);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-174.58" y1="546.34" x2="-174.58" y2="545.34" gradientTransform="translate(16181 35151.9492) scale(92 -64)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <pattern id="stalksV" x="0" y="0" width="6" height="40" patternTransform="translate(3 -15529.3305) scale(1 -1)" patternUnits="userSpaceOnUse" viewBox="0 0 6 40">
+      <g>
+        <rect class="st0" width="6" height="40"/>
+        <path class="st10" d="M1.5,40V0M4.5,36V4"/>
+      </g>
+    </pattern>
+    <linearGradient id="linear-gradient1" x1="-171.69" y1="546.36" x2="-171.69" y2="545.36" gradientTransform="translate(6396.678 35104.0047) scale(36.805 -64.1856)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="-171.69" y1="546.36" x2="-171.69" y2="545.36" gradientTransform="translate(6481.4837 35104.0047) scale(36.805 -64.1856)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient3" x1="-172.73" y1="533.42" x2="-172.73" y2="532.42" gradientTransform="translate(8359 9006.8969) scale(48 -16.662)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient4" x1="-172.92" y1="533.42" x2="-172.92" y2="532.42" gradientTransform="translate(8471 9006.8969) scale(48 -16.662)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <pattern id="stalksH" x="0" y="0" width="40" height="6" patternTransform="translate(17 -15541.3305) scale(1 -1)" patternUnits="userSpaceOnUse" viewBox="0 0 40 6">
+      <g>
+        <rect class="st0" width="40" height="6"/>
+        <path class="st10" d="M0,4.5h40M4,1.5h32"/>
+      </g>
+    </pattern>
+    <linearGradient id="linear-gradient5" x1="-173.91" y1="548.46" x2="-173.91" y2="547.46" gradientTransform="translate(12004.7091 65891.7798) scale(68.3383 -120)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd089"/>
+      <stop offset="1" stop-color="#c99f4c"/>
+    </linearGradient>
+    <pattern id="stalksV1" data-name="stalksV" patternTransform="translate(3 -15533.3305) scale(1 -1)" xlink:href="#stalksV"/>
+    <linearGradient id="linear-gradient6" x1="-175.64" y1="544.13" x2="-174.64" y2="543.13" gradientTransform="translate(20067.9713 23232.9879) rotate(-6) scale(99.4223 -46.215)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d23a44"/>
+      <stop offset="1" stop-color="#8e1b22"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient7" x1="-169.88" y1="536.89" x2="-169.88" y2="535.89" gradientTransform="translate(5131.3451 11427.0231) rotate(-6) scale(22 -22)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e4e7ea"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient8" x1="-174.77" y1="533.78" x2="-174.77" y2="532.78" gradientTransform="translate(15726.6951 8100.7262) rotate(-6) scale(84 -18)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e4e7ea"/>
+    </linearGradient>
+  </defs>
+  <ellipse class="st8" cx="120" cy="250" rx="70" ry="7"/>
+  <path class="st20" d="M74,250c2-36,18-60,46-64,28,4,44,28,46,64h-92Z"/>
+  <path class="st25" d="M74,250c2-36,18-60,46-64,28,4,44,28,46,64h-92Z"/>
+  <path class="st22" d="M84,210.2c20,10,52.13,10.32,72.13.32l4.44,10.83c-22,10-59,9.58-81-.42l4.42-10.73Z"/>
+  <path class="st17" d="M120,222c-16-12-28-8-24,4,4,10,18,4,24-2v-2Z"/>
+  <path class="st17" d="M120,222c16-12,28-8,24,4-4,10-18,4-24-2v-2Z"/>
+  <path class="st22" d="M116,226l-8,24,8-6,4,8-4-26ZM124,226l8,24-8-6-4,8,4-26Z"/>
+  <circle class="st21" cx="120" cy="224" r="5"/>
+  <path class="st5" d="M80,240c20.8,8.67,59.2,8.67,80,0"/>
+  <g>
+    <g>
+      <path class="st2" d="M96,100c-26-10-44-32-34-54,8-16,30-12,30,4,0,12-14,14-18,6"/>
+      <path class="st3" d="M144,100c26-10,44-32,34-54-8-16-30-12-30,4,0,12,14,14,18,6"/>
+      <path class="st1" d="M88,96l-6-12M72,82l-4-12M62,62l8-6M74,38l4,10"/>
+      <path class="st1" d="M152,96l6-12M168,82l4-12M178,62l-8-6M166,38l-4,10"/>
+    </g>
+    <path class="st11" d="M88,120c-22-4-38,4-44,14,18,4,34,0,48-6l-4-8Z"/>
+    <path class="st16" d="M151,120c22-4,38,4,44,14-18,4-34,0-48-6l4-8Z"/>
+    <path class="st26" d="M88,120c-22-4-38,4-44,14,18,4,34,0,48-6l-4-8Z"/>
+    <path class="st26" d="M151,120c22-4,38,4,44,14-18,4-34,0-48-6l4-8Z"/>
+    <path class="st15" d="M86,110c-2-24,14-34,34-34s36,10,34,34l-8,64c-4,16-14,22-26,22s-22-6-26-22l-8-64Z"/>
+    <path class="st24" d="M86,110c-2-24,14-34,34-34s36,10,34,34l-8,64c-4,16-14,22-26,22s-22-6-26-22l-8-64Z"/>
+    <path class="st22" d="M96,158c14,6,34,6,48,0l-2,10c-14,6-30,6-44,0l-2-10Z"/>
+    <circle class="st23" cx="104" cy="126" r="6"/>
+    <circle class="st23" cx="136" cy="126" r="6"/>
+    <circle class="st7" cx="102" cy="124" r="2"/>
+    <circle class="st7" cx="134" cy="124" r="2"/>
+    <ellipse class="st18" cx="120" cy="182" rx="9" ry="5"/>
+    <path class="st4" d="M112,188c5.33,3.33,10.67,3.33,16,0"/>
+    <g>
+      <path class="st12" d="M87.23,89.5c-.73-26.07,13.3-45.64,36.96-50.14s46.79,5.14,59.25,27.96c4.81,7.54.47,14.03-6.81,11.78-9.32-12.09-19.78-16.02-27.43-12.2,6.59,5.34,11.2,10.89,9.63,15.08l-71.61,7.53Z"/>
+      <path class="st9" d="M149.21,66.9c6.59,5.34,11.2,10.89,9.63,15.08l-13.92,1.46c1.36-6.18.73-12.14,4.29-16.54Z"/>
+      <circle class="st14" cx="180.93" cy="81.66" r="11"/>
+      <path class="st13" d="M89.59,83.22l65.64-6.9c4.94-.52,9.37,3.07,9.89,8.01h0c.52,4.94-3.07,9.37-8.01,9.89l-65.64,6.9c-4.94.52-9.37-3.07-9.89-8.01h0c-.52-4.94,3.07-9.37,8.01-9.89Z"/>
+    </g>
+  </g>
+  <g>
+    <circle class="st6" cx="18" cy="40" r="3.2"/>
+    <circle class="st6" cx="30" cy="92" r="2.2"/>
+    <circle class="st6" cx="14" cy="132" r="2.8"/>
+    <circle class="st6" cx="36" cy="168" r="1.8"/>
+    <circle class="st6" cx="20" cy="206" r="2.4"/>
+    <circle class="st6" cx="52" cy="18" r="2"/>
+    <circle class="st6" cx="96" cy="12" r="2.6"/>
+    <circle class="st6" cx="150" cy="14" r="1.8"/>
+    <circle class="st6" cx="222" cy="20" r="2.2"/>
+    <circle class="st6" cx="226" cy="74" r="3"/>
+    <circle class="st6" cx="214" cy="118" r="2"/>
+    <circle class="st6" cx="228" cy="176" r="2.6"/>
+    <circle class="st6" cx="208" cy="212" r="1.8"/>
+    <circle class="st6" cx="40" cy="232" r="2"/>
+  </g>
+  <g>
+    <path class="st19" d="M34,56v12M28.8,59l10.4,6M28.8,65l10.4-6"/>
+    <path class="st19" d="M206,39v14M199.9,42.5l12.2,7M199.9,49.5l12.2-7"/>
+    <path class="st19" d="M22,175v10M17.7,177.5l8.6,5M17.7,182.5l8.6-5"/>
+    <path class="st19" d="M220,144.5v11M215.2,147.25l9.6,5.5M215.2,152.75l9.6-5.5"/>
+  </g>
+</svg>
