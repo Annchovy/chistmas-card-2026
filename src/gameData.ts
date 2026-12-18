@@ -54,7 +54,7 @@ export const gameData: GameData = {
       // Thomas
       "Thomas/cell.png",
       "Thomas/move.png",
-      "Thomas/coffee.png",
+      "Thomas/music.jpg",
       "Thomas/tSNE_large.gif",
 
       //Laura
@@ -138,13 +138,13 @@ export const gameData: GameData = {
           "Roxy/VIS26_Boston.png",],
     },
     {   author: "Thomas",
-        description: "Our newest member Thomas, bringing molecules, reduced dimensions, and coffee in his moving boxes.",
+        description: "Our newest member Thomas, bringing cells, reduced dimensions, and pre-streaming era music in his moving boxes.",
         final_photo: "Thomas/Thomas.png",
         className: "Thomas",
         images: ["Thomas/cell.png",
-            "Thomas/move.png",
-            "Thomas/coffee.png",
-            "Thomas/tSNE_large.gif",],
+            "Thomas/tSNE_large.gif",
+            "Thomas/music.jpg",
+            "Thomas/move.png",],
     },
   ],
     messagesOneAway: [
