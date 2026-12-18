@@ -1,88 +1,210 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-labelledby="title">
-  <title id="title">Krampus</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 240 260">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
   <defs>
-    <linearGradient id="shag" x1="0" y1="0" x2="0" y2="1">
+    <style>
+      .st0, .st1 {
+        stroke: #2f2019;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6 {
+        stroke-linecap: round;
+      }
+
+      .st0, .st1, .st5 {
+        stroke-width: 6px;
+      }
+
+      .st7 {
+        fill: #1d1410;
+      }
+
+      .st8 {
+        fill: #2a1410;
+      }
+
+      .st9 {
+        stroke: #b8c6d6;
+        stroke-width: .6px;
+      }
+
+      .st9, .st10 {
+        fill: #fff;
+      }
+
+      .st1, .st2, .st4, .st5 {
+        fill: none;
+      }
+
+      .st11 {
+        fill: #55331f;
+      }
+
+      .st12 {
+        opacity: .18;
+      }
+
+      .st12, .st13 {
+        isolation: isolate;
+      }
+
+      .st14 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st15 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st16 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st2 {
+        stroke: #a83a44;
+      }
+
+      .st2, .st4 {
+        stroke-width: 2px;
+      }
+
+      .st17 {
+        fill: url(#radial-gradient);
+      }
+
+      .st3 {
+        stroke: #fff;
+        stroke-width: 1.8px;
+      }
+
+      .st18 {
+        fill: url(#linear-gradient);
+      }
+
+      .st4 {
+        stroke: #b39f78;
+      }
+
+      .st19 {
+        fill: #d9535c;
+      }
+
+      .st20 {
+        fill: #c07a62;
+      }
+
+      .st5 {
+        stroke: #8e1b22;
+      }
+
+      .st21 {
+        fill: #f4c542;
+      }
+
+      .st22 {
+        fill: #2f2019;
+      }
+
+      .st23 {
+        fill: #a8705a;
+      }
+
+      .st13 {
+        fill: url(#linear-gradient3);
+        opacity: .9;
+      }
+
+      .st6 {
+        stroke: #8a6a4a;
+        stroke-width: 3px;
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="-175.49" y1="547.25" x2="-175.49" y2="546.25" gradientTransform="translate(31007 43950.1865) scale(176 -80)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#5a3d2b"/>
       <stop offset="1" stop-color="#2f2019"/>
     </linearGradient>
-    <radialGradient id="face" cx="0.5" cy="0.45" r="0.6">
-      <stop offset="0" stop-color="#7a4a35"/>
-      <stop offset="1" stop-color="#55331f"/>
-    </radialGradient>
-    <linearGradient id="horn" x1="0" y1="1" x2="0" y2="0">
+    <linearGradient id="linear-gradient1" x1="-172.8" y1="545.04" x2="-172.8" y2="546.04" gradientTransform="translate(8389.7165 32947.0424) scale(48.1518 -60.2558)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#cdb88f"/>
       <stop offset="1" stop-color="#f2e6c9"/>
     </linearGradient>
+    <linearGradient id="linear-gradient2" x1="-172.87" y1="545.03" x2="-172.87" y2="546.03" gradientTransform="translate(8493.8676 32947.0424) scale(48.1518 -60.2558)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cdb88f"/>
+      <stop offset="1" stop-color="#f2e6c9"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient" cx="-174.58" cy="547.53" fx="-174.58" fy="547.53" r=".6" gradientTransform="translate(16181 54881.9832) scale(92 -100)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a4a35"/>
+      <stop offset="1" stop-color="#55331f"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient3" x1="-174.73" y1="545.22" x2="-174.73" y2="544.22" gradientTransform="translate(17593 28495.2712) scale(100 -52)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a3d2b"/>
+      <stop offset="1" stop-color="#2f2019"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient4" x1="-173.9" y1="541.99" x2="-173.9" y2="540.99" gradientTransform="translate(11945 17413.4746) scale(68 -32)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5a3d2b"/>
+      <stop offset="1" stop-color="#2f2019"/>
+    </linearGradient>
   </defs>
-
-  <ellipse cx="120" cy="250" rx="78" ry="7" fill="#000" opacity="0.18"/>
-
-  <!-- shaggy shoulders -->
-  <path d="M34 250 L40 226 L32 214 L48 206 L46 192 L62 190 L66 178 L82 182 L94 172 L106 180 L120 170
-           L134 180 L146 172 L158 182 L174 178 L178 190 L194 192 L192 206 L208 214 L200 226 L206 250 Z"
-        fill="url(#shag)"/>
-  <!-- bundle of birch twigs over the shoulder -->
-  <g stroke="#8a6a4a" stroke-width="3" stroke-linecap="round">
-    <path d="M176 250 L210 168"/>
-    <path d="M182 250 L220 176"/>
-    <path d="M170 250 L200 164"/>
-    <path d="M188 250 L226 190"/>
+  <ellipse class="st12" cx="120" cy="250" rx="78" ry="7"/>
+  <path class="st18" d="M34,250l6-24-8-12,16-8-2-14,16-2,4-12,16,4,12-10,12,8,14-10,14,10,12-8,12,10,16-4,4,12,16,2-2,14,16,8-8,12,6,24H34Z"/>
+  <g>
+    <path class="st6" d="M176,250l34-82"/>
+    <path class="st6" d="M182,250l38-74"/>
+    <path class="st6" d="M170,250l30-86"/>
+    <path class="st6" d="M188,250l38-60"/>
   </g>
-  <path d="M176 232 q14 -6 22 4" fill="none" stroke="#8e1b22" stroke-width="6" stroke-linecap="round"/>
-
-  <!-- horns, curling outward -->
-  <path d="M84 104 C60 98 42 80 44 54 C45 44 52 40 56 48 C58 70 70 84 92 90 Z" fill="url(#horn)"/>
-  <path d="M156 104 C180 98 198 80 196 54 C195 44 188 40 184 48 C182 70 170 84 148 90 Z" fill="url(#horn)"/>
-  <g fill="none" stroke="#b39f78" stroke-width="2" stroke-linecap="round">
-    <path d="M52 64 q6 2 8 -4"/><path d="M58 78 q6 0 7 -6"/><path d="M70 88 q5 -2 4 -7"/>
-    <path d="M188 64 q-6 2 -8 -4"/><path d="M182 78 q-6 0 -7 -6"/><path d="M170 88 q-5 -2 -4 -7"/>
+  <path class="st5" d="M176,232c9.33-4,16.67-2.67,22,4"/>
+  <path class="st15" d="M85.4,105.13c-24-6-42-24-40-50,1-10,8-14,12-6,2,22,14,36,36,42l-8,14Z"/>
+  <path class="st14" d="M153.92,106c24-6,42-24,40-50-1-10-8-14-12-6-2,22-14,36-36,42l8,14Z"/>
+  <g>
+    <path class="st4" d="M52,64c4,1.33,6.67,0,8-4"/>
+    <path class="st4" d="M58,78c4,0,6.33-2,7-6"/>
+    <path class="st4" d="M70,88c3.33-1.33,4.67-3.67,4-7"/>
+    <path class="st4" d="M188,64c-4,1.33-6.67,0-8-4"/>
+    <path class="st4" d="M182,78c-4,0-6.33-2-7-6"/>
+    <path class="st4" d="M170,88c-3.33-1.33-4.67-3.67-4-7"/>
   </g>
-
-  <!-- pointy ears -->
-  <path d="M78 122 L50 112 L72 136 Z" fill="#55331f"/>
-  <path d="M162 122 L190 112 L168 136 Z" fill="#55331f"/>
-  <path d="M74 124 L58 118 L71 132 Z" fill="#c07a62"/>
-  <path d="M166 124 L182 118 L169 132 Z" fill="#c07a62"/>
-
-  <!-- head with a shaggy fringe -->
-  <ellipse cx="120" cy="134" rx="46" ry="50" fill="url(#face)"/>
-  <path d="M76 140 L70 160 L84 156 L84 176 L98 168 L104 186 L114 176 L120 192 L126 176 L136 186 L142 168 L156 176 L156 156 L170 160 L164 140 Z"
-        fill="url(#shag)" opacity="0.9"/>
-  <!-- muzzle -->
-  <ellipse cx="120" cy="150" rx="26" ry="20" fill="#a8705a"/>
-
-  <!-- mischievous yellow eyes with slit pupils, one eyebrow raised -->
-  <ellipse cx="102" cy="124" rx="11" ry="9" fill="#f4c542"/>
-  <ellipse cx="138" cy="124" rx="11" ry="9" fill="#f4c542"/>
-  <ellipse cx="103" cy="125" rx="2.6" ry="7" fill="#1d1410"/>
-  <ellipse cx="139" cy="125" rx="2.6" ry="7" fill="#1d1410"/>
-  <circle cx="99" cy="121" r="2" fill="#fff"/>
-  <circle cx="135" cy="121" r="2" fill="#fff"/>
-  <path d="M88 112 L114 118" stroke="#2f2019" stroke-width="6" stroke-linecap="round"/>
-  <path d="M126 116 q12 -12 26 -6" fill="none" stroke="#2f2019" stroke-width="6" stroke-linecap="round"/>
-
-  <!-- nose -->
-  <path d="M112 140 q8 -6 16 0 q-2 8 -8 8 q-6 0 -8 -8 Z" fill="#2f2019"/>
-
-  <!-- cheeky grin with two little fangs and the classic long tongue -->
-  <path d="M100 156 q20 18 40 0" fill="#2a1410"/>
-  <path d="M104 157 l4 7 l4 -6 Z" fill="#fff"/>
-  <path d="M136 157 l-4 7 l-4 -6 Z" fill="#fff"/>
-  <path d="M116 164 q4 22 12 24 q8 0 4 -14 q-2 -8 -6 -12 Z" fill="#d9535c"/>
-  <path d="M124 170 q2 8 4 12" fill="none" stroke="#a83a44" stroke-width="2" stroke-linecap="round"/>
-
-  <!-- shaggy tuft of fur on top of the head, between the horns -->
-  <path d="M86 108 L92 88 L100 98 L106 80 L114 94 L120 76 L126 94 L134 80 L140 98 L148 88 L154 108
-           C140 100 100 100 86 108 Z" fill="url(#shag)"/>
-
-  <!-- falling snow -->
-  <g fill="#ffffff" stroke="#b8c6d6" stroke-width="0.6">
-    <circle cx="18" cy="40" r="3.2"/><circle cx="30" cy="92" r="2.2"/><circle cx="14" cy="132" r="2.8"/><circle cx="36" cy="168" r="1.8"/><circle cx="20" cy="206" r="2.4"/><circle cx="52" cy="18" r="2"/><circle cx="96" cy="12" r="2.6"/><circle cx="150" cy="14" r="1.8"/><circle cx="222" cy="20" r="2.2"/><circle cx="226" cy="74" r="3"/><circle cx="214" cy="118" r="2"/><circle cx="228" cy="176" r="2.6"/><circle cx="208" cy="212" r="1.8"/><circle cx="40" cy="232" r="2"/>
+  <path class="st11" d="M80,122l-28-10,22,24,6-14Z"/>
+  <path class="st11" d="M160,123l28-10-22,24-6-14Z"/>
+  <path class="st20" d="M76,124l-16-6,13,14,3-8Z"/>
+  <path class="st20" d="M164,125l16-6-13,14-3-8Z"/>
+  <ellipse class="st17" cx="120" cy="134" rx="46" ry="50"/>
+  <path class="st13" d="M76,143.8l-6,20,14-4v20l14-8,6,18,10-10,6,16,6-16,10,10,6-18,14,8v-20l14,4-6-20h-88Z"/>
+  <ellipse class="st23" cx="120" cy="150" rx="26" ry="20"/>
+  <ellipse class="st21" cx="102" cy="124" rx="11" ry="9"/>
+  <ellipse class="st21" cx="138" cy="124" rx="11" ry="9"/>
+  <ellipse class="st7" cx="103" cy="125" rx="2.6" ry="7"/>
+  <ellipse class="st7" cx="139" cy="125" rx="2.6" ry="7"/>
+  <circle class="st10" cx="99" cy="121" r="2"/>
+  <circle class="st10" cx="135" cy="121" r="2"/>
+  <path class="st0" d="M88,112l26,6"/>
+  <path class="st1" d="M126,116c8-8,16.67-10,26-6"/>
+  <path class="st22" d="M112,140c5.33-4,10.67-4,16,0-1.33,5.33-4,8-8,8s-6.67-2.67-8-8Z"/>
+  <path class="st8" d="M100,156c13.33,12,26.67,12,40,0"/>
+  <path class="st10" d="M104,157l4,7,4-6-8-1Z"/>
+  <path class="st10" d="M136,157l-4,7-4-6,8-1Z"/>
+  <path class="st19" d="M116,164c2.67,14.67,6.67,22.67,12,24,5.33,0,6.67-4.67,4-14-1.33-5.33-3.33-9.33-6-12l-10,2Z"/>
+  <path class="st2" d="M124,170c1.33,5.33,2.67,9.33,4,12"/>
+  <path class="st16" d="M86,101.68l6-20,8,10,6-18,8,14,6-18,6,18,8-14,6,18,8-10,6,20c-14-8-54-8-68,0Z"/>
+  <g>
+    <circle class="st9" cx="18" cy="40" r="3.2"/>
+    <circle class="st9" cx="30" cy="92" r="2.2"/>
+    <circle class="st9" cx="14" cy="132" r="2.8"/>
+    <circle class="st9" cx="36" cy="168" r="1.8"/>
+    <circle class="st9" cx="20" cy="206" r="2.4"/>
+    <circle class="st9" cx="52" cy="18" r="2"/>
+    <circle class="st9" cx="96" cy="12" r="2.6"/>
+    <circle class="st9" cx="150" cy="14" r="1.8"/>
+    <circle class="st9" cx="222" cy="20" r="2.2"/>
+    <circle class="st9" cx="226" cy="74" r="3"/>
+    <circle class="st9" cx="214" cy="118" r="2"/>
+    <circle class="st9" cx="228" cy="176" r="2.6"/>
+    <circle class="st9" cx="208" cy="212" r="1.8"/>
+    <circle class="st9" cx="40" cy="232" r="2"/>
   </g>
-  <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
-    <path transform="translate(34 62)" d="M0 -6 V6 M-5.2 -3.0 L5.2 3.0 M-5.2 3.0 L5.2 -3.0"/>
-    <path transform="translate(206 46)" d="M0 -7 V7 M-6.1 -3.5 L6.1 3.5 M-6.1 3.5 L6.1 -3.5"/>
-    <path transform="translate(22 180)" d="M0 -5 V5 M-4.3 -2.5 L4.3 2.5 M-4.3 2.5 L4.3 -2.5"/>
-    <path transform="translate(220 150)" d="M0 -5.5 V5.5 M-4.8 -2.75 L4.8 2.75 M-4.8 2.75 L4.8 -2.75"/>
+  <g>
+    <path class="st3" d="M34,56v12M28.8,59l10.4,6M28.8,65l10.4-6"/>
+    <path class="st3" d="M206,39v14M199.9,42.5l12.2,7M199.9,49.5l12.2-7"/>
+    <path class="st3" d="M22,175v10M17.7,177.5l8.6,5M17.7,182.5l8.6-5"/>
+    <path class="st3" d="M220,144.5v11M215.2,147.25l9.6,5.5M215.2,152.75l9.6-5.5"/>
   </g>
 </svg>
