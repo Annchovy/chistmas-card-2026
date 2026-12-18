@@ -138,7 +138,7 @@ export const gameData: GameData = {
           "Roxy/VIS26_Boston.png",],
     },
     {   author: "Thomas",
-        description: "Typical Thomas",
+        description: "Our newest member Thomas, bringing molecules, reduced dimensions, and coffee in his moving boxes.",
         final_photo: "Thomas/Thomas.png",
         className: "Thomas",
         images: ["Thomas/cell.png",
