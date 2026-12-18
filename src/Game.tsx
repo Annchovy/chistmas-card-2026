@@ -247,7 +247,7 @@ const Game = ({ gameData }: { gameData: GameData }) => {
                             </button>
                             <button
                                 ref={submitRef}
-                                className={classNames({ "hint-submit": activeHint?.kind === "submit" })}
+                                className={classNames("button-submit", { "hint-submit": activeHint?.kind === "submit" })}
                                 disabled={isRevealing || submitLocked || selected.length < 4}
                                 onClick={onSubmit}
                             >
